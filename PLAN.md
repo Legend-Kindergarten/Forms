@@ -3,7 +3,7 @@
 Tracks what we are working on. Tick items as they are finished and add a line to the progress log.
 
 **Current phase:** 1, codebase cleanup
-**Next step:** 5, first run of the publishing workflow (ask before pushing `source-code`)
+**Next step:** have the school review the English texts, then phase 2 when the admin app is ready
 
 ## Decisions
 
@@ -72,14 +72,14 @@ Done when: a parent can send two complaints in a row without reloading, in both 
 - [x] Test the routes with `AppRouter(bookingEnabled: ...)`: base link, `/Complaints`, `/Booking` and an unknown link, with booking off and on. The expected results are in "Links" below.
 - [x] Copy the custom favicon from `main` to `web/favicon.png` in a small size (the one on `main` is 1799 x 1799 and 2.2 MB)
 - [x] Set the title and description in `web/index.html` and `web/manifest.json` (the title on `main` is misspelled "Legend Kindergarte"). The owner chose "Legend | Complaints Form", with a different title for each form.
-- [ ] Add the GitHub Actions workflow: on a push to `source-code`, run analyze and tests, build with `--base-href /Forms/`, and publish the build to `main`
+- [x] Add the GitHub Actions workflow: on a push to `source-code`, run analyze and tests, build with `--base-href /Forms/`, and publish the build to `main`
   - Use the Flutter version the project is built with now, 3.50.1.
   - `env.g.dart` is committed, so a plain build needs no secrets. The owner agreed to build from it.
   - Check that a push made by the workflow triggers the GitHub Pages build. If it doesn't, publish through the Pages actions instead.
   - Ask before the first run, because it changes the live site.
 - [x] Add the Supabase values as repository secrets: not needed
 - [x] Rewrite the outdated README
-- [ ] Update "Publishing by hand" in `CLAUDE.md` once the workflow works
+- [x] Update "Publishing by hand" in `CLAUDE.md` once the workflow works
 
 Done when: a push to `source-code` updates the live site, and the title and favicon come from `web/`.
 
@@ -124,4 +124,4 @@ Starts when the complaints side of the admin app is done.
 - 2026-12-27: Arabic and English added, with tests for switching, remembering and saved values. Checked on desktop and mobile. Published to `main` as `fbe38ee`.
 - 2026-12-27: The owner tested the live form by hand and confirmed it works. Notes for steps 4 and 5 written for a new session.
 - 2026-12-27: Step 4: "send another complaint" button added, and the complaint cubit now belongs to the page. Tested with two complaints in a row in both languages, and checked on desktop and mobile with fake data. Published to `main` as `d974bdf`.
-- 2026-12-27: Step 5: route tests, page titles, small favicon, Legend home screen icons, publishing workflow and new README added. The workflow's build and publish commands were tried in a clean copy without `.env`. It has not run on GitHub yet.
+- 2026-12-27: Step 5: route tests, page titles, small favicon, Legend home screen icons, publishing workflow and new README added. The workflow's build and publish commands were tried in a clean copy without `.env`. The first run on GitHub worked and published `f56c615` to `main` as `531ee63`.
