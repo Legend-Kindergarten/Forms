@@ -3,7 +3,7 @@
 Tracks what we are working on. Tick items as they are finished and add a line to the progress log.
 
 **Current phase:** 1, codebase cleanup
-**Next step:** publish step 4 to `main`, then step 5
+**Next step:** 5
 
 ## Decisions
 
@@ -63,7 +63,7 @@ Before this step, `ComplaintCubit` was shared by the whole app and stayed in `Co
 - [x] Remove what is no longer needed: the unused `ComplaintInitial` state, and `_resetForm` if the new flow replaces it.
 - [x] The missing choice check in `submitComplaint` compares with `""`, but an unset choice is `null`. The form catches it first, so fix the check or remove it.
 - [x] Extend `complaint_form_test.dart`: send, press the button, check the form is clean, and send a second complaint.
-- [ ] Publish to `main` (ask before pushing)
+- [x] Publish to `main` (ask before pushing)
 
 Done when: a parent can send two complaints in a row without reloading, in both languages.
 
@@ -122,4 +122,4 @@ Starts when the complaints side of the admin app is done.
 - 2026-12-27: Checked the "Legend Test" database (read only). The form's choices and saved columns match it.
 - 2026-12-27: Arabic and English added, with tests for switching, remembering and saved values. Checked on desktop and mobile. Published to `main` as `fbe38ee`.
 - 2026-12-27: The owner tested the live form by hand and confirmed it works. Notes for steps 4 and 5 written for a new session.
-- 2026-12-27: Step 4: "send another complaint" button added, and the complaint cubit now belongs to the page. Tested with two complaints in a row in both languages, and checked on desktop and mobile with fake data. Not published yet.
+- 2026-12-27: Step 4: "send another complaint" button added, and the complaint cubit now belongs to the page. Tested with two complaints in a row in both languages, and checked on desktop and mobile with fake data. Published to `main` as `d974bdf`.
