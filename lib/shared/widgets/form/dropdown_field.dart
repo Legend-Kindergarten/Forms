@@ -1,4 +1,4 @@
-import '../../../../core/manager/app_imports.dart';
+import '../../../core/manager/app_imports.dart';
 
 class DropdownField<T> extends StatelessWidget {
   const DropdownField({
@@ -9,7 +9,7 @@ class DropdownField<T> extends StatelessWidget {
     required this.value,
     required this.items,
     required this.onChanged,
-    this.requiredField = false,  this.fullWidth = false,
+    this.requiredField = false,
   });
   final String label;
   final String hint;
@@ -18,7 +18,6 @@ class DropdownField<T> extends StatelessWidget {
   final List<DropdownMenuItem<T>> items;
   final ValueChanged<T?> onChanged;
   final bool requiredField;
-  final bool fullWidth;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -31,9 +30,7 @@ class DropdownField<T> extends StatelessWidget {
         isExpanded: true,
         items: items,
         onChanged: onChanged,
-        validator: requiredField
-            ? (selected) => selected == null ? 'يرجى الاختيار' : null
-            : null,
+        validator: requiredField ? Validators.requiredSelection : null,
         icon: const Icon(Icons.expand_more_rounded, color: AppColors.outline),
         style: AppStyles.textStyle(fontSize: 14, color: AppColors.onSurface),
         decoration: AppStyles.inputDecoration(hint: hint, icon: icon),

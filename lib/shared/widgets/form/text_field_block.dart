@@ -1,6 +1,6 @@
-import '../../../../core/manager/app_imports.dart';
+import '../../../core/manager/app_imports.dart';
 
-class TextFieldBlock extends StatelessWidget {
+class TextFieldBlock extends StatelessWidget implements WideField {
   const TextFieldBlock({
     super.key,
     required this.label,
@@ -23,6 +23,7 @@ class TextFieldBlock extends StatelessWidget {
   final TextInputType? keyboardType;
   final TextDirection? textDirection;
   final int maxLines;
+  @override
   final bool fullWidth;
   final String? helper;
   final FormFieldValidator<String>? validator;
@@ -40,12 +41,8 @@ class TextFieldBlock extends StatelessWidget {
         maxLines: maxLines,
         minLines: maxLines == 1 ? 1 : maxLines,
         style: AppStyles.textStyle(fontSize: 14, color: AppColors.onSurface),
-        validator: validator ??
-            (requiredField
-                ? (value) => value == null || value.trim().isEmpty
-                      ? 'هذا الحقل مطلوب'
-                      : null
-                : null),
+        validator:
+            validator ?? (requiredField ? Validators.requiredText : null),
         decoration: AppStyles.inputDecoration(
           hint: hint,
           icon: icon,

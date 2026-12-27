@@ -1,61 +1,56 @@
-class ComplaintModel {
-  final String? id;
+import '../../domain/entities/complaint.dart';
 
-  // Parent Information
-  final String parentName;
-  final String parentPhone;
-
-  // Child Information
-  final String childName;
-  final String classroom;
-
-  // Complaint Information
-  final String complaintType;
-  final DateTime? incidentDate;
-  final String complaintDetails;
-
-  // Additional Information
-  final String? contactPreference;
-  final bool calledBefore;
-  final String? desiredAction;
-  final String? additionalNotes;
-
-  // Admin Management
-  final Status status;
-  final Priority priority;
-  final DateTime? submissionDate;
-  final String? assignedTo;
-  final String? resolutionNotes;
-  final DateTime? resolvedDate;
-  final FollowUp? parentFollowUp;
-
-  // Timestamps
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
-
-  ComplaintModel({
-    this.id,
-    required this.parentName,
-    required this.parentPhone,
-    required this.childName,
-    required this.classroom,
-    required this.complaintType,
-    this.incidentDate,
-    required this.complaintDetails,
-    this.contactPreference,
-    this.calledBefore = false,
-    this.desiredAction,
-    this.additionalNotes,
-    this.status = Status.newComplaint,
-    this.priority = Priority.medium,
-    this.submissionDate,
-    this.assignedTo,
-    this.resolutionNotes,
-    this.resolvedDate,
-    this.parentFollowUp,
-    this.createdAt,
-    this.updatedAt,
+/// Converts a [Complaint] to and from the `complaints` table.
+class ComplaintModel extends Complaint {
+  const ComplaintModel({
+    super.id,
+    required super.parentName,
+    required super.parentPhone,
+    required super.childName,
+    required super.classroom,
+    required super.complaintType,
+    super.incidentDate,
+    required super.complaintDetails,
+    super.contactPreference,
+    super.calledBefore,
+    super.desiredAction,
+    super.additionalNotes,
+    super.status,
+    super.priority,
+    super.submissionDate,
+    super.assignedTo,
+    super.resolutionNotes,
+    super.resolvedDate,
+    super.parentFollowUp,
+    super.createdAt,
+    super.updatedAt,
   });
+
+  factory ComplaintModel.fromEntity(Complaint complaint) {
+    return ComplaintModel(
+      id: complaint.id,
+      parentName: complaint.parentName,
+      parentPhone: complaint.parentPhone,
+      childName: complaint.childName,
+      classroom: complaint.classroom,
+      complaintType: complaint.complaintType,
+      incidentDate: complaint.incidentDate,
+      complaintDetails: complaint.complaintDetails,
+      contactPreference: complaint.contactPreference,
+      calledBefore: complaint.calledBefore,
+      desiredAction: complaint.desiredAction,
+      additionalNotes: complaint.additionalNotes,
+      status: complaint.status,
+      priority: complaint.priority,
+      submissionDate: complaint.submissionDate,
+      assignedTo: complaint.assignedTo,
+      resolutionNotes: complaint.resolutionNotes,
+      resolvedDate: complaint.resolvedDate,
+      parentFollowUp: complaint.parentFollowUp,
+      createdAt: complaint.createdAt,
+      updatedAt: complaint.updatedAt,
+    );
+  }
 
   // =========================================
   // Convert Model to JSON
@@ -161,22 +156,4 @@ class ComplaintModel {
       'additional_notes': additionalNotes,
     };
   }
-}
-
-// =========================================
-// Enums
-// =========================================
-
-enum Status { newComplaint, inProgress, underReview, closed, resolved }
-
-enum Priority { low, medium, high, critical }
-
-enum FollowUp {
-  notContacted,
-  contacted,
-  contactAttempted,
-  notRequired,
-  noResponse,
-  notSatisfied,
-  satisfied,
 }

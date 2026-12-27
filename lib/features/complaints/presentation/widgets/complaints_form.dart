@@ -13,14 +13,21 @@ class ComplaintsForm extends StatefulWidget {
   State<ComplaintsForm> createState() => _ComplaintsFormState();
 }
 
-class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
+class _ComplaintsFormState extends State<ComplaintsForm> {
+  final formKey = GlobalKey<FormState>();
+  final parentNameController = TextEditingController();
+  final phoneController = TextEditingController();
+  final childNameController = TextEditingController();
+  final detailsController = TextEditingController();
+  final desiredActionController = TextEditingController();
+  final additionalNotesController = TextEditingController();
   bool agreementRequired = false;
 
   void _submitForm(ComplaintState state) {
     if (!formKey.currentState!.validate() || state is! ComplaintLoaded) return;
 
     context.read<ComplaintCubit>().submitComplaint(
-      ComplaintModel(
+      Complaint(
         parentName: parentNameController.text,
         parentPhone: phoneController.text,
         childName: childNameController.text,
@@ -36,46 +43,15 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
     );
   }
 
-  // void _fakeDate() {
-  //   setState(() {
-  //     parentNameController.text = "Abdelwahab Mohamed Abdelwahab";
-  //     phoneController.text = "01061288457";
-  //     childNameController.text = "Mohamed Abdelwahab";
-  //     detailsController.text = "Unknown";
-  //     desiredActionController.text = "Don't know";
-  //     additionalNotesController.text = "Thank you";
-  //   });
-  //   context.read<ComplaintCubit>().updateComplaintAttributes(
-  //     classroom: () => AppConstants.educationStages[0],
-  //     complaintType: () => AppConstants.complaintTypes[0],
-  //     calledBefore: false,
-  //     incidentDate: () => DateTime.now(),
-  //     contactPreference: AppConstants.contactPreference[0],
-  //   );
-  // }
-
-  Future<void> _pickDate(DateTime? incidentDate) async {
-    final selected = await showDatePicker(
-      context: context,
-      initialDate: incidentDate ?? DateTime.now(),
-      firstDate: DateTime(2026),
-      lastDate: DateTime.now(),
-      builder: (context, child) => Theme(
-        data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(
-            primary: AppColors.primaryContainer,
-            secondary: AppColors.secondaryContainer,
-          ),
-        ),
-        child: child!,
-      ),
-    );
-
-    if (!mounted || selected == null) return;
-
-    context.read<ComplaintCubit>().updateComplaintAttributes(
-      incidentDate: () => selected,
-    );
+  @override
+  void dispose() {
+    parentNameController.dispose();
+    phoneController.dispose();
+    childNameController.dispose();
+    detailsController.dispose();
+    desiredActionController.dispose();
+    additionalNotesController.dispose();
+    super.dispose();
   }
 
   void _resetForm() {
@@ -91,20 +67,7 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(40.wd),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(20.rd),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x14003249),
-            blurRadius: 28,
-            offset: Offset(0, 10),
-          ),
-        ],
-      ),
+    return FormCard(
       child: BlocConsumer<ComplaintCubit, ComplaintState>(
         listener: (context, state) {
           if (state is ComplaintSuccess) {
@@ -161,32 +124,8 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
                         icon: Icons.person_outline_rounded,
                         controller: parentNameController,
                         requiredField: true,
-                        fullWidth: context.isMobile,
                       ),
-                      TextFieldBlock(
-                        label: 'رقم الهاتف للتواصل',
-                        hint: '01X XXXX XXXX',
-                        icon: Icons.phone_iphone_rounded,
-                        controller: phoneController,
-                        requiredField: true,
-                        keyboardType: TextInputType.phone,
-                        textDirection: TextDirection.ltr,
-                        helper: '+20 Egypt',
-                        fullWidth: context.isMobile,
-                        validator: (value) {
-                          final phone = value?.trim() ?? '';
-                          if (phone.isEmpty) return 'هذا الحقل مطلوب';
-                          final digits = phone.replaceAll(
-                            RegExp(r'[\s\-]'),
-                            '',
-                          );
-                          final egyptian = RegExp(r'^(\+?20|0)?1[0125]\d{8}$');
-                          if (!egyptian.hasMatch(digits)) {
-                            return 'يرجى إدخال رقم هاتف مصري صحيح';
-                          }
-                          return null;
-                        },
-                      ),
+                      PhoneField(controller: phoneController),
                       TextFieldBlock(
                         label: 'اسم الطفل',
                         hint: 'اسم الطفل المسجل بالحضانة',
@@ -194,10 +133,8 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
                         controller: childNameController,
                         requiredField: true,
                         helper: 'حسب السجل المدرسي',
-                        fullWidth: context.isMobile,
                       ),
                       DropdownField<String>(
-                        fullWidth: context.isMobile,
                         label: 'الفصل أو المرحلة الدراسية',
                         hint: 'اختر الفصل المسجل به الطفل...',
                         icon: Icons.meeting_room_outlined,
@@ -228,7 +165,6 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
                   TwoColumnFields(
                     children: [
                       DropdownField<String>(
-                        fullWidth: context.isMobile,
                         label: 'ما نوع الشكوى؟',
                         hint: 'اختر نوع الشكوى...',
                         icon: Icons.category_outlined,
@@ -253,8 +189,12 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
                         label: 'متى حدث الموقف موضوع الشكوى؟',
                         hint: 'اختر تاريخ الموقف',
                         value: state.incidentDate,
-                        onTap: () => _pickDate(state.incidentDate),
-                        fullWidth: context.isMobile,
+                        firstDate: DateTime(2026),
+                        onChanged: (date) => context
+                            .read<ComplaintCubit>()
+                            .updateComplaintAttributes(
+                              incidentDate: () => date,
+                            ),
                       ),
                       TextFieldBlock(
                         label: 'تفاصيل الشكوى أو الملاحظة بالتفصيل',
@@ -287,7 +227,6 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
                                 contactPreference: value,
                               );
                         },
-                        fullWidth: context.isMobile,
                       ),
                       DropdownField<bool>(
                         label: "هل سبق التواصل مع الإدارة بخصوص هذه المشكلة؟",
@@ -303,7 +242,6 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
                               .read<ComplaintCubit>()
                               .updateComplaintAttributes(calledBefore: value);
                         },
-                        fullWidth: context.isMobile,
                       ),
                       TextFieldBlock(
                         label: 'ما الإجراء الذي تتمنى أن تتخذه الإدارة؟',
@@ -358,48 +296,14 @@ class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
                   Center(
                     child: Column(
                       children: [
-                        SizedBox(
-                          height: 56.hg,
-                          child: BlocBuilder<ComplaintCubit, ComplaintState>(
-                            builder: (context, state) {
-                              final isSubmitting = state is ComplaintLoading;
-
-                              return FilledButton.icon(
-                                onPressed: isSubmitting
-                                    ? null
-                                    : () => _submitForm(state),
-                                icon: isSubmitting
-                                    ? SizedBox(
-                                        width: 20.wd,
-                                        height: 20.wd,
-                                        child: const CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: AppColors.onPrimary,
-                                        ),
-                                      )
-                                    : const Icon(Icons.send_rounded),
-                                label: Text(
-                                  isSubmitting
-                                      ? 'جاري الإرسال...'
-                                      : 'إرسال الشكوى',
-                                ),
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: AppColors.primaryContainer,
-                                  foregroundColor: AppColors.onPrimary,
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 36.wd,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12.rd),
-                                  ),
-                                  textStyle: AppStyles.textStyle(
-                                    fontSize: 16,
-                                    weight: FontWeight.w700,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
+                        BlocBuilder<ComplaintCubit, ComplaintState>(
+                          builder: (context, state) {
+                            return SubmitButton(
+                              label: 'إرسال الشكوى',
+                              isSubmitting: state is ComplaintLoading,
+                              onPressed: () => _submitForm(state),
+                            );
+                          },
                         ),
                         Gap(16.hg),
                         Text.rich(

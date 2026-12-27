@@ -33,10 +33,7 @@ class LegendComplaintsApp extends StatelessWidget {
       builder: (context, child) => MaterialApp.router(
         routerConfig: getIt<AppRouter>().config(),
         locale: Locale("ar"),
-        localizationsDelegates: [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         supportedLocales: [Locale("en"), Locale("ar")],
         debugShowCheckedModeBanner: false,
         title: 'Legend Kindergarten',

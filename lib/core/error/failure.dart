@@ -1,5 +1,9 @@
-class Failure {
-  final String message;
+/// Why an action failed. The presentation layer picks the text to show.
+sealed class Failure {
+  const Failure();
+}
 
-  Failure(this.message);
+/// The server could not be reached or refused the request.
+final class ServerFailure extends Failure {
+  const ServerFailure();
 }

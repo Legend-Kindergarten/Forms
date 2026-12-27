@@ -1,7 +1,9 @@
-import '../../core/manager/app_imports.dart';
+import '../../../core/manager/app_imports.dart';
 
 class ContactStrip extends StatelessWidget {
-  const ContactStrip({super.key});
+  const ContactStrip({super.key, required this.officeName});
+  final String officeName;
+
   @override
   Widget build(BuildContext context) {
     final children = [
@@ -18,9 +20,7 @@ class ContactStrip extends StatelessWidget {
           ),
           Gap(8.wd),
           Text(
-            context.isInRoute(ComplaintRoute())
-                ? 'مكتب شكاوى أولياء الأمور — حضانة ليجند الأمريكية'
-                : 'مكتب تقديمات أولياء الأمور — حضانة ليجند الأمريكية',
+            officeName,
             style: AppStyles.textStyle(
               fontSize: 12,
               color: AppColors.onSurfaceVariant,

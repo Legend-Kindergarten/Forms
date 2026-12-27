@@ -1,7 +1,9 @@
-import '../../../../core/manager/app_imports.dart';
+import '../../../core/manager/app_imports.dart';
 
 class SuccessPanel extends StatelessWidget {
-  const SuccessPanel({super.key});
+  const SuccessPanel({super.key, required this.title, required this.message});
+  final String title;
+  final String message;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -39,7 +41,7 @@ class SuccessPanel extends StatelessWidget {
         ),
         Gap(22.hg),
         Text(
-          'تم تسجيل الشكوى بنجاح',
+          title,
           style: AppStyles.textStyle(
             fontSize: 23,
             color: AppColors.primaryContainer,
@@ -50,7 +52,7 @@ class SuccessPanel extends StatelessWidget {
         ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 560.wd),
           child: Text(
-            'شكراً لتواصلكم معنا. تم استلام الملاحظة، وسيتم التواصل معكم عبر الوسيلة المفضلة بعد مراجعتها من الإدارة.',
+            message,
             textAlign: TextAlign.center,
             style: AppStyles.textStyle(
               fontSize: 15,

@@ -33,21 +33,46 @@ flutter build web --release --base-href /Forms/
 
 ## Structure
 
-- `lib/core`: dependency injection, env, routing, theme, extensions, mixins
-- `lib/features/<feature>`: `data` (models, repo) and `presentation` (cubit, screens, widgets)
-- `lib/shared/widgets`: widgets used by both forms, such as the header and footer
-- The reusable form fields are still in `features/complaints/presentation/widgets`, although booking uses them too. Moving them is step 3 of the plan.
+```
+lib/
+  core/                 DI, env, routing, theme, errors, validation
+  features/<feature>/
+    domain/             entities, repository interfaces, use cases
+    data/               models, data sources, repository implementations
+    presentation/       cubit, screens, widgets
+  shared/widgets/
+    form/               fields, form card, submit button, success panel
+    layout/             page layout, header, footer
+test/                   mirrors lib/
+```
+
+Booking has no `data` layer yet. It comes with the `bookings` table.
+
+### Layer rules
+
+- `domain` is plain Dart: no Flutter, no Supabase, no imports from `data` or `presentation`, and no `app_imports.dart`.
+- `data` implements the `domain` interfaces. Only data sources talk to Supabase. Import files directly, not through `app_imports.dart`.
+- `presentation` calls use cases and never imports `data`. That is why `app_imports.dart` does not export the `data` files.
+- The flow is cubit -> use case -> repository interface -> repository implementation -> data source.
+
+### Common changes
+
+- New complaint field: entity, `ComplaintModel` (including `toSubmissionJson`), then the form. It also needs a database column.
+- New form: add a feature with the three layers, use `FormPageLayout` and `FormCard`, then add a route.
+- Different backend: write a new data source. Nothing else changes.
 
 ## Conventions
 
 - State: `flutter_bloc` cubits with sealed state classes.
 - Dependency injection: `get_it` with `injectable`.
-- Repos return `Either<Failure, T>` from `dartz`, with an Arabic message for the user in `Failure`.
+- Repositories return `Either<Failure, T>` from `dartz`. `Failure` has no text. The cubit picks the message to show.
 - Routing: `auto_route` with hash URLs, one route per form (`#/Complaints`, `#/Booking`). Unknown links open the default form.
 - Booking switch: `AppConstants.bookingEnabled`. While false, booking has no route or header button and every link opens complaints. Setting it to true makes booking the default page.
-- Imports: files import `core/manager/app_imports.dart`. Export new files there.
+- Imports: `presentation` and `shared` files import `core/manager/app_imports.dart`. Export new presentation, domain and shared files there.
 - Styling: use `AppColors`, `AppStyles` and the size extensions `.wd`, `.hg`, `.rd` and `.fs`. The mobile breakpoint is `context.isMobile` (under 600 px).
+- Forms: put checks in `Validators`. `TwoColumnFields` handles mobile and desktop widths, so pass `fullWidth` only for fields that always need a whole row.
 - UI text is Arabic and right-to-left.
+- Tests: use `FakeComplaintDataSource`. Never send test data to the real database.
 
 ## Database
 

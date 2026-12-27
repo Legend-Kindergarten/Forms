@@ -4,9 +4,9 @@ part 'complaint_state.dart';
 
 @lazySingleton
 class ComplaintCubit extends Cubit<ComplaintState> {
-  final ComplaintRepo repo;
+  final SubmitComplaint _submitComplaint;
 
-  ComplaintCubit(this.repo)
+  ComplaintCubit(this._submitComplaint)
     : super(
         ComplaintLoaded(
           classroom: null,
@@ -17,7 +17,7 @@ class ComplaintCubit extends Cubit<ComplaintState> {
         ),
       );
 
-  Future<void> submitComplaint(ComplaintModel complaint) async {
+  Future<void> submitComplaint(Complaint complaint) async {
     if (state is! ComplaintLoaded) return;
 
     final currentState = state as ComplaintLoaded;
@@ -36,10 +36,10 @@ class ComplaintCubit extends Cubit<ComplaintState> {
 
     emit(ComplaintLoading());
 
-    final result = await repo.submitComplaint(complaint);
+    final result = await _submitComplaint(complaint);
 
     result.fold((failure) {
-      emit(ComplaintError(failure.message));
+      emit(ComplaintError(_failureMessage(failure)));
       emit(currentState.copyWith());
     }, (_) => emit(ComplaintSuccess('تم ارسال الشكوى بنجاح')));
   }
@@ -85,4 +85,9 @@ class ComplaintCubit extends Cubit<ComplaintState> {
       ),
     );
   }
+
+  String _failureMessage(Failure failure) => switch (failure) {
+    ServerFailure() =>
+      'عذرًا، لم نتمكن من إرسال طلبك. يُرجى المحاولة مرة أخرى بعد قليل.',
+  };
 }

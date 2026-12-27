@@ -1,4 +1,4 @@
-class BookingModel {
+class Booking {
   final String? id;
 
   // Child Information
@@ -12,7 +12,7 @@ class BookingModel {
 
   final bool inBus;
 
-  BookingModel({
+  Booking({
     required this.id,
     required this.childName,
     required this.childLocation,

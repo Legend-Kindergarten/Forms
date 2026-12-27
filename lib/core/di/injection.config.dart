@@ -12,8 +12,16 @@
 
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:supabase_flutter/supabase_flutter.dart' as _i454;
 
-import '../../features/complaints/data/repo/complaint_repo.dart' as _i237;
+import '../../features/complaints/data/datasources/complaint_remote_data_source.dart'
+    as _i377;
+import '../../features/complaints/data/repositories/complaint_repo_impl.dart'
+    as _i1009;
+import '../../features/complaints/domain/repositories/complaint_repo.dart'
+    as _i999;
+import '../../features/complaints/domain/usecases/submit_complaint.dart'
+    as _i930;
 import '../../features/complaints/presentation/cubit/complaint_cubit.dart'
     as _i1061;
 import '../manager/app_imports.dart' as _i1038;
@@ -29,11 +37,17 @@ extension GetItInjectableX on _i174.GetIt {
     final appModule = _$AppModule();
     gh.lazySingleton<_i1038.SupabaseClient>(() => appModule.supabaseClient);
     gh.lazySingleton<_i1038.AppRouter>(() => appModule.appRouter);
-    gh.lazySingleton<_i237.ComplaintRepo>(
-      () => _i237.ComplaintRepo(gh<_i1038.SupabaseClient>()),
+    gh.lazySingleton<_i377.ComplaintRemoteDataSource>(
+      () => _i377.SupabaseComplaintDataSource(gh<_i454.SupabaseClient>()),
+    );
+    gh.lazySingleton<_i999.ComplaintRepo>(
+      () => _i1009.ComplaintRepoImpl(gh<_i377.ComplaintRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i930.SubmitComplaint>(
+      () => _i930.SubmitComplaint(gh<_i999.ComplaintRepo>()),
     );
     gh.lazySingleton<_i1061.ComplaintCubit>(
-      () => _i1061.ComplaintCubit(gh<_i1038.ComplaintRepo>()),
+      () => _i1061.ComplaintCubit(gh<_i1038.SubmitComplaint>()),
     );
     return this;
   }

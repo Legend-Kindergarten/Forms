@@ -1,4 +1,4 @@
-import '../../../../core/manager/app_imports.dart';
+import '../../../core/manager/app_imports.dart';
 
 class FormSectionHeading extends StatelessWidget {
   const FormSectionHeading({
