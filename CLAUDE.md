@@ -22,7 +22,7 @@ flutter build web --release --base-href /Forms/
 ```
 
 - Run `build_runner` after changing routes, `@injectable` classes or `Env`. Never edit `*.g.dart`, `*.gr.dart` or `*.config.dart` by hand.
-- Code generation needs a `.env` file with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Never commit `.env`.
+- Code generation needs a `.env` file with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Never commit `.env`. A new clone or worktree does not have it, but `env.g.dart` is committed, so building and testing still work without it.
 - The base path must match the GitHub repo name, `Forms`. Otherwise the live page cannot load its files.
 - In Git Bash, set `MSYS_NO_PATHCONV=1` before the build command, or `/Forms/` is turned into a Windows path. PowerShell is fine.
 - The custom page title and favicon exist only on `main`, not in `web/`. Keep them when publishing a new build until step 5 moves them into the source.
@@ -31,6 +31,16 @@ flutter build web --release --base-href /Forms/
 
 - `source-code`: the Flutter source. Work here.
 - `main`: only the built web files, served by GitHub Pages. Never merge source into it, and ask before pushing to it.
+
+## Publishing by hand
+
+Until the workflow in step 5 exists. Always ask the owner first.
+
+1. Commit everything, then run the release build above.
+2. Check out `origin/main` in a temporary git worktree. The local `main` branch is out of date.
+3. Replace its files with `build/web`, but keep `index.html` and `favicon.png` from `main`.
+4. Commit and push to `main`. GitHub Pages takes about a minute, and browsers may keep the old version for 10 minutes.
+5. Open the live site and check it, then update `PLAN.md`.
 
 ## Structure
 

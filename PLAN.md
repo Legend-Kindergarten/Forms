@@ -53,17 +53,44 @@ Tracks what we are working on. Tick items as they are finished and add a line to
 - [x] Publish to `main` (ask before pushing)
 
 ### Step 4: Complaint form fixes
-- [ ] Add the "send another complaint" button, which opens a clean form
-- [ ] Fix `resetComplaintAttributes`: it sets the contact preference to `'call'`, which is not a dropdown option
-- [ ] Create the cubit per page, so an old success panel does not stay after switching forms
+
+Today `ComplaintCubit` is a `@lazySingleton` provided for the whole app in `main.dart`. After a successful send it stays in `ComplaintSuccess`, so the only way back to the form is reloading the page.
+
+- [ ] Provide the cubit per page: `@injectable` instead of `@lazySingleton`, with its `BlocProvider` around `ComplaintScreen` instead of in `main.dart`. `LocaleCubit` stays app-wide.
+- [ ] Add a "send another complaint" button to the success panel, with Arabic and English texts. Keep `SuccessPanel` shared, because booking will use it too.
+- [ ] The button resets the cubit and opens a clean form: empty fields, no choices, unticked agreement.
+- [ ] Fix `resetComplaintAttributes`: it is unused, and it sets the contact preference to `'call'`, which is not a dropdown option and would break the form. Reset to the same starting state the constructor uses.
+- [ ] Remove what is no longer needed: the unused `ComplaintInitial` state, and `_resetForm` if the new flow replaces it.
+- [ ] The missing choice check in `submitComplaint` compares with `""`, but an unset choice is `null`. The form catches it first, so fix the check or remove it.
+- [ ] Extend `complaint_form_test.dart`: send, press the button, check the form is clean, and send a second complaint.
+- [ ] Publish to `main` (ask before pushing)
+
+Done when: a parent can send two complaints in a row without reloading, in both languages.
 
 ### Step 5: Tests and publishing
 - [x] Test the validators, complaint repo and complaint form
-- [ ] Test the routes
-- [ ] Add the GitHub Actions workflow
-- [ ] Add the Supabase values as repository secrets (done by the repo owner)
-- [ ] Replace the default title and description in `web/index.html` and `web/manifest.json`, and the default `web/favicon.png` (the custom title and favicon exist only on `main`)
+- [ ] Test the routes with `AppRouter(bookingEnabled: ...)`: base link, `/Complaints`, `/Booking` and an unknown link, with booking off and on. The expected results are in "Links" below.
+- [ ] Copy the custom favicon from `main` to `web/favicon.png` in a small size (the one on `main` is 1799 x 1799 and 2.2 MB)
+- [ ] Set the title and description in `web/index.html` and `web/manifest.json` (the title on `main` is misspelled "Legend Kindergarte"). Ask the owner for the exact title.
+- [ ] Add the GitHub Actions workflow: on a push to `source-code`, run analyze and tests, build with `--base-href /Forms/`, and publish the build to `main`
+  - Use the Flutter version the project is built with now, 3.50.1.
+  - `env.g.dart` is committed, so a plain build needs no secrets. Secrets are needed only if the workflow runs `build_runner`. Settle this with the owner first.
+  - Check that a push made by the workflow triggers the GitHub Pages build. If it doesn't, publish through the Pages actions instead.
+  - Ask before the first run, because it changes the live site.
+- [ ] Add the Supabase values as repository secrets, if the workflow needs them (done by the repo owner)
 - [ ] Rewrite the outdated README
+- [ ] Update "Publishing by hand" in `CLAUDE.md` once the workflow works
+
+Done when: a push to `source-code` updates the live site, and the title and favicon come from `web/`.
+
+#### Links
+
+| Link | Booking off | Booking on |
+| --- | --- | --- |
+| Base link | Complaints | Booking |
+| `#/Complaints` | Complaints | Complaints |
+| `#/Booking` | Complaints | Booking |
+| Unknown link | Complaints | Booking |
 
 ## Phase 2: booking form (on hold)
 
@@ -94,3 +121,4 @@ Starts when the complaints side of the admin app is done.
 - 2026-12-27: Step 3: features split into clean architecture layers, shared form widgets and validators added, 8 tests added. Published to `main` as `fbe38ee`.
 - 2026-12-27: Checked the "Legend Test" database (read only). The form's choices and saved columns match it.
 - 2026-12-27: Arabic and English added, with tests for switching, remembering and saved values. Checked on desktop and mobile. Published to `main` as `fbe38ee`.
+- 2026-12-27: The owner tested the live form by hand and confirmed it works. Notes for steps 4 and 5 written for a new session.
