@@ -42,7 +42,8 @@ class TextFieldBlock extends StatelessWidget implements WideField {
         minLines: maxLines == 1 ? 1 : maxLines,
         style: AppStyles.textStyle(fontSize: 14, color: AppColors.onSurface),
         validator:
-            validator ?? (requiredField ? Validators.requiredText : null),
+            validator ??
+            (requiredField ? context.validators.requiredText : null),
         decoration: AppStyles.inputDecoration(
           hint: hint,
           icon: icon,

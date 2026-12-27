@@ -32,30 +32,30 @@ class _BookingFormState extends State<BookingForm> {
         child: TwoColumnFields(
           children: [
             TextFieldBlock(
-              label: 'اسم الطفل بالكامل',
-              hint: 'أدخل اسم الطفل ثلاثياً أو رباعياً',
+              label: context.l10n.childFullNameLabel,
+              hint: context.l10n.childFullNameHint,
               icon: Icons.child_care_rounded,
               controller: childNameController,
               requiredField: true,
             ),
             DateField(
-              label: 'تاريخ ميلاد الطفل',
-              hint: 'اختر تاريخ ميلاد الطفل',
+              label: context.l10n.birthDateLabel,
+              hint: context.l10n.birthDateHint,
               value: birthDate,
               firstDate: DateTime(DateTime.now().year - 10),
               onChanged: (date) => setState(() => birthDate = date),
               requiredField: true,
             ),
             TextFieldBlock(
-              label: 'اسم والدة الطفل',
-              hint: 'أدخل اسم الأم',
+              label: context.l10n.motherNameLabel,
+              hint: context.l10n.motherNameHint,
               icon: Icons.person_2_outlined,
               controller: motherNameController,
             ),
             PhoneField(controller: phoneController),
             TextFieldBlock(
-              label: 'عنوان الطفل الحالي',
-              hint: 'أدخل العنوان',
+              label: context.l10n.addressLabel,
+              hint: context.l10n.addressHint,
               icon: Icons.location_on_outlined,
               controller: addressController,
             ),

@@ -21,12 +21,10 @@ class _BookingScreenState extends State<BookingScreen> {
   Widget build(BuildContext context) {
     return FormPageLayout(
       scrollController: _pageController,
-      title: 'نموذج التقديم والحجز',
-      subTitle:
-          'نسعد باستقبال طلبات التقديم والحجز، ونتطلع لانضمام طفلكم إلى عائلة Legend',
-      note:
-          'نحرص على مراجعة جميع طلبات التقديم والتواصل مع أولياء الأمور لاستكمال إجراءات الحجز.',
-      officeName: 'مكتب تقديمات أولياء الأمور — حضانة ليجند الأمريكية',
+      title: context.l10n.bookingTitle,
+      subTitle: context.l10n.bookingSubtitle,
+      note: context.l10n.bookingNote,
+      officeName: context.l10n.bookingOffice,
       form: const BookingForm(),
     );
   }

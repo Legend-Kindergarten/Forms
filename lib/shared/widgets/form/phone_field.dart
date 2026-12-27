@@ -2,17 +2,13 @@ import '../../../core/manager/app_imports.dart';
 
 /// Required Egyptian mobile number.
 class PhoneField extends StatelessWidget {
-  const PhoneField({
-    super.key,
-    required this.controller,
-    this.label = 'رقم الهاتف للتواصل',
-  });
+  const PhoneField({super.key, required this.controller, this.label});
   final TextEditingController controller;
-  final String label;
+  final String? label;
 
   @override
   Widget build(BuildContext context) => TextFieldBlock(
-    label: label,
+    label: label ?? context.l10n.phoneLabel,
     hint: '01X XXXX XXXX',
     icon: Icons.phone_iphone_rounded,
     controller: controller,
@@ -20,6 +16,6 @@ class PhoneField extends StatelessWidget {
     keyboardType: TextInputType.phone,
     textDirection: TextDirection.ltr,
     helper: '+20 Egypt',
-    validator: Validators.egyptianPhone,
+    validator: context.validators.egyptianPhone,
   );
 }

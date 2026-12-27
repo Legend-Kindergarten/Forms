@@ -39,7 +39,7 @@ class ContactStrip extends StatelessWidget {
           ),
           Gap(5.wd),
           Text(
-            'خط أولياء الأمور: ${AppConstants.phone}+',
+            context.l10n.parentLine(AppConstants.phone),
             style: AppStyles.textStyle(
               fontSize: 12,
               color: AppColors.primaryContainer,

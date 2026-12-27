@@ -7,4 +7,7 @@ abstract class AppModule {
 
   @lazySingleton
   AppRouter get appRouter => AppRouter();
+
+  @preResolve
+  Future<SharedPreferences> get preferences => SharedPreferences.getInstance();
 }

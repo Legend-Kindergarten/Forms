@@ -23,7 +23,7 @@ class ComplaintCubit extends Cubit<ComplaintState> {
     final currentState = state as ComplaintLoaded;
 
     if (currentState.classroom == "" || currentState.complaintType == "") {
-      emit(ComplaintError('يرجى اختيار الفصل وتصنيف الشكوى.'));
+      emit(ComplaintError(ComplaintErrorReason.missingChoices));
       emit(currentState.copyWith());
       return;
     }
@@ -39,9 +39,9 @@ class ComplaintCubit extends Cubit<ComplaintState> {
     final result = await _submitComplaint(complaint);
 
     result.fold((failure) {
-      emit(ComplaintError(_failureMessage(failure)));
+      emit(ComplaintError(ComplaintErrorReason.sendFailed));
       emit(currentState.copyWith());
-    }, (_) => emit(ComplaintSuccess('تم ارسال الشكوى بنجاح')));
+    }, (_) => emit(ComplaintSuccess()));
   }
 
   void updateComplaintAttributes({
@@ -85,9 +85,4 @@ class ComplaintCubit extends Cubit<ComplaintState> {
       ),
     );
   }
-
-  String _failureMessage(Failure failure) => switch (failure) {
-    ServerFailure() =>
-      'عذرًا، لم نتمكن من إرسال طلبك. يُرجى المحاولة مرة أخرى بعد قليل.',
-  };
 }

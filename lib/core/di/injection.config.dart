@@ -24,21 +24,29 @@ import '../../features/complaints/domain/usecases/submit_complaint.dart'
     as _i930;
 import '../../features/complaints/presentation/cubit/complaint_cubit.dart'
     as _i1061;
+import '../localization/locale_cubit.dart' as _i960;
 import '../manager/app_imports.dart' as _i1038;
 import 'app_modules.dart' as _i110;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
-  _i174.GetIt init({
+  Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) {
+  }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
+    await gh.factoryAsync<_i1038.SharedPreferences>(
+      () => appModule.preferences,
+      preResolve: true,
+    );
     gh.lazySingleton<_i1038.SupabaseClient>(() => appModule.supabaseClient);
     gh.lazySingleton<_i1038.AppRouter>(() => appModule.appRouter);
     gh.lazySingleton<_i377.ComplaintRemoteDataSource>(
       () => _i377.SupabaseComplaintDataSource(gh<_i454.SupabaseClient>()),
+    );
+    gh.lazySingleton<_i960.LocaleCubit>(
+      () => _i960.LocaleCubit(gh<_i1038.SharedPreferences>()),
     );
     gh.lazySingleton<_i999.ComplaintRepo>(
       () => _i1009.ComplaintRepoImpl(gh<_i377.ComplaintRemoteDataSource>()),

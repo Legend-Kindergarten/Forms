@@ -22,9 +22,25 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
   final desiredActionController = TextEditingController();
   final additionalNotesController = TextEditingController();
   bool agreementRequired = false;
+  bool _hasErrors = false;
+  String? _language;
+
+  // Shows visible errors in the new language after a language switch.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final language = context.l10n.localeName;
+    if (_language != null && _language != language && _hasErrors) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _hasErrors = !formKey.currentState!.validate();
+      });
+    }
+    _language = language;
+  }
 
   void _submitForm(ComplaintState state) {
-    if (!formKey.currentState!.validate() || state is! ComplaintLoaded) return;
+    _hasErrors = !formKey.currentState!.validate();
+    if (_hasErrors || state is! ComplaintLoaded) return;
 
     context.read<ComplaintCubit>().submitComplaint(
       Complaint(
@@ -73,7 +89,7 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
           if (state is ComplaintSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(context.l10n.complaintSent),
                 backgroundColor: AppColors.success,
                 behavior: .floating,
                 showCloseIcon: true,
@@ -84,7 +100,11 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
           if (state is ComplaintError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(switch (state.reason) {
+                  ComplaintErrorReason.missingChoices =>
+                    context.l10n.chooseClassAndType,
+                  ComplaintErrorReason.sendFailed => context.l10n.sendFailed,
+                }),
                 backgroundColor: AppColors.error,
                 behavior: .floating,
                 showCloseIcon: true,
@@ -109,34 +129,33 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   FormSectionHeading(
-                    number: '١',
-                    title: 'بيانات ولي الأمر والطفل',
-                    subtitle:
-                        'يرجى تسجيل البيانات الأساسية للمتابعة المباشرة والتحقق الإداري',
+                    number: context.l10n.familySectionNumber,
+                    title: context.l10n.familySectionTitle,
+                    subtitle: context.l10n.familySectionSubtitle,
                     icon: Icons.family_restroom_rounded,
                   ),
                   Gap(24.hg),
                   TwoColumnFields(
                     children: [
                       TextFieldBlock(
-                        label: 'اسم ولي الأمر بالكامل',
-                        hint: 'أدخل اسم ولي الأمر ثلاثياً أو رباعياً',
+                        label: context.l10n.parentNameLabel,
+                        hint: context.l10n.parentNameHint,
                         icon: Icons.person_outline_rounded,
                         controller: parentNameController,
                         requiredField: true,
                       ),
                       PhoneField(controller: phoneController),
                       TextFieldBlock(
-                        label: 'اسم الطفل',
-                        hint: 'اسم الطفل المسجل بالحضانة',
+                        label: context.l10n.childNameLabel,
+                        hint: context.l10n.childNameHint,
                         icon: Icons.child_care_rounded,
                         controller: childNameController,
                         requiredField: true,
-                        helper: 'حسب السجل المدرسي',
+                        helper: context.l10n.childNameHelper,
                       ),
                       DropdownField<String>(
-                        label: 'الفصل أو المرحلة الدراسية',
-                        hint: 'اختر الفصل المسجل به الطفل...',
+                        label: context.l10n.classroomLabel,
+                        hint: context.l10n.classroomHint,
                         icon: Icons.meeting_room_outlined,
                         value: state.classroom,
                         requiredField: true,
@@ -155,18 +174,17 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                   ),
                   SectionDivider(),
                   FormSectionHeading(
-                    number: '٢',
-                    title: 'تفاصيل الشكوى والملاحظة',
-                    subtitle:
-                        'توضيح ملابسات الموقف أو الملاحظة لمساعدتنا في المعالجة والتطوير المستمر',
+                    number: context.l10n.complaintSectionNumber,
+                    title: context.l10n.complaintSectionTitle,
+                    subtitle: context.l10n.complaintSectionSubtitle,
                     icon: Icons.edit_note_rounded,
                   ),
                   Gap(24.hg),
                   TwoColumnFields(
                     children: [
                       DropdownField<String>(
-                        label: 'ما نوع الشكوى؟',
-                        hint: 'اختر نوع الشكوى...',
+                        label: context.l10n.complaintTypeLabel,
+                        hint: context.l10n.complaintTypeHint,
                         icon: Icons.category_outlined,
                         value: state.complaintType,
                         requiredField: true,
@@ -174,7 +192,11 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                           AppConstants.complaintTypes.length,
                           (index) => DropdownMenuItem(
                             value: AppConstants.complaintTypes[index],
-                            child: Text(AppConstants.complaintTypes[index]),
+                            child: Text(
+                              context.l10n.complaintType(
+                                AppConstants.complaintTypes[index],
+                              ),
+                            ),
                           ),
                         ),
                         onChanged: (value) {
@@ -186,8 +208,8 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                         },
                       ),
                       DateField(
-                        label: 'متى حدث الموقف موضوع الشكوى؟',
-                        hint: 'اختر تاريخ الموقف',
+                        label: context.l10n.incidentDateLabel,
+                        hint: context.l10n.incidentDateHint,
                         value: state.incidentDate,
                         firstDate: DateTime(2026),
                         onChanged: (date) => context
@@ -197,9 +219,8 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                             ),
                       ),
                       TextFieldBlock(
-                        label: 'تفاصيل الشكوى أو الملاحظة بالتفصيل',
-                        hint:
-                            'يرجى كتابة تفاصيل الملاحظة أو الموقف بوضوح مع ذكر أي أسماء أو ظروف زمنية لمساعدتنا في المراجعة واتخاذ اللازم...',
+                        label: context.l10n.detailsLabel,
+                        hint: context.l10n.detailsHint,
                         icon: Icons.description_outlined,
                         controller: detailsController,
                         requiredField: true,
@@ -207,15 +228,19 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                         fullWidth: true,
                       ),
                       DropdownField<String>(
-                        label: 'وسيلة التواصل المفضلة للمتابعة',
-                        hint: 'اختر وسيلة التواصل',
+                        label: context.l10n.contactLabel,
+                        hint: context.l10n.contactHint,
                         icon: Icons.contact_support_outlined,
                         value: state.contactPreference,
                         items: List.generate(
                           AppConstants.contactPreference.length,
                           (index) => DropdownMenuItem(
                             value: AppConstants.contactPreference[index],
-                            child: Text(AppConstants.contactPreference[index]),
+                            child: Text(
+                              context.l10n.contactPreference(
+                                AppConstants.contactPreference[index],
+                              ),
+                            ),
                           ),
                         ),
                         onChanged: (value) {
@@ -229,13 +254,19 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                         },
                       ),
                       DropdownField<bool>(
-                        label: "هل سبق التواصل مع الإدارة بخصوص هذه المشكلة؟",
-                        hint: 'اختر وسيلة التواصل',
+                        label: context.l10n.calledBeforeLabel,
+                        hint: context.l10n.contactHint,
                         icon: Icons.contact_support_outlined,
                         value: state.calledBefore,
-                        items: const [
-                          DropdownMenuItem(value: true, child: Text("نعم")),
-                          DropdownMenuItem(value: false, child: Text("لا")),
+                        items: [
+                          DropdownMenuItem(
+                            value: true,
+                            child: Text(context.l10n.yes),
+                          ),
+                          DropdownMenuItem(
+                            value: false,
+                            child: Text(context.l10n.no),
+                          ),
                         ],
                         onChanged: (value) {
                           context
@@ -244,17 +275,16 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                         },
                       ),
                       TextFieldBlock(
-                        label: 'ما الإجراء الذي تتمنى أن تتخذه الإدارة؟',
-                        hint: 'شاركنا الحل أو الإجراء الذي تتوقعه من الإدارة…',
+                        label: context.l10n.desiredActionLabel,
+                        hint: context.l10n.desiredActionHint,
                         icon: Icons.task_alt_rounded,
                         maxLines: 3,
                         fullWidth: true,
                         controller: desiredActionController,
                       ),
                       TextFieldBlock(
-                        label: 'معلومات أو تفاصيل إضافية',
-                        hint:
-                            'أي ملاحظات سابقة ذات صلة، أو أوقات محددة يناسبكم فيها تلقي الاتصال الهاتفي...',
+                        label: context.l10n.additionalNotesLabel,
+                        hint: context.l10n.additionalNotesHint,
                         icon: Icons.notes_rounded,
                         controller: additionalNotesController,
                         maxLines: 3,
@@ -263,30 +293,27 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                     ],
                   ),
                   Gap(16.hg),
-                  Directionality(
+                  CheckboxListTile(
                     key: widget.agreementKey,
-                    textDirection: .ltr,
-                    child: CheckboxListTile(
-                      value: state.isAgreed,
-                      onChanged: (value) {
-                        context.read<ComplaintCubit>().toggleAgreement(
-                          value ?? false,
-                        );
-                        setState(() {
-                          value ?? false
-                              ? agreementRequired = false
-                              : agreementRequired = true;
-                        });
-                      },
-                      title: Text(
-                        "أقر بأن البيانات تعبر عن الوقائع بحسب علمي، وأوافق على استخدامها في الحدود اللازمة لمراجعة الشكوى والتواصل بشأنها، مع مراعاة السرية وحقوق الأطراف. ولا يحول هذا النموذج دون حقي في التواصل مع الجهات المختصة.",
-                        textDirection: .rtl,
-                        style: AppStyles.textStyle(
-                          weight: .w600,
-                          color: agreementRequired
-                              ? AppColors.error
-                              : AppColors.onSurface,
-                        ),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: state.isAgreed,
+                    onChanged: (value) {
+                      context.read<ComplaintCubit>().toggleAgreement(
+                        value ?? false,
+                      );
+                      setState(() {
+                        value ?? false
+                            ? agreementRequired = false
+                            : agreementRequired = true;
+                      });
+                    },
+                    title: Text(
+                      context.l10n.agreement,
+                      style: AppStyles.textStyle(
+                        weight: .w600,
+                        color: agreementRequired
+                            ? AppColors.error
+                            : AppColors.onSurface,
                       ),
                     ),
                   ),
@@ -299,7 +326,7 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                         BlocBuilder<ComplaintCubit, ComplaintState>(
                           builder: (context, state) {
                             return SubmitButton(
-                              label: 'إرسال الشكوى',
+                              label: context.l10n.sendComplaint,
                               isSubmitting: state is ComplaintLoading,
                               onPressed: () => _submitForm(state),
                             );
@@ -309,12 +336,9 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                         Text.rich(
                           TextSpan(
                             children: [
-                              const TextSpan(
-                                text:
-                                    'يتم مراجعة الطلب والرد الرسمي من الإدارة خلال مدة أقصاها ',
-                              ),
+                              TextSpan(text: context.l10n.replyTimeStart),
                               TextSpan(
-                                text: '٢٤ إلى ٤٨ ساعة عمل',
+                                text: context.l10n.replyTime,
                                 style: AppStyles.textStyle(
                                   color: AppColors.primaryContainer,
                                   weight: FontWeight.w700,

@@ -1,12 +1,8 @@
-// ignore_for_file: deprecated_member_use
-
-import 'package:flutter_localizations/flutter_localizations.dart';
-
 import 'core/manager/app_imports.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  configureDependency(InjectionEnv.dev);
+  await configureDependency(InjectionEnv.dev);
 
   await Supabase.initialize(
     url: Env.supabaseUrl,
@@ -14,15 +10,26 @@ Future<void> main() async {
   );
 
   runApp(
-    BlocProvider(
-      create: (context) => getIt<ComplaintCubit>(),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => getIt<LocaleCubit>()),
+        BlocProvider(create: (context) => getIt<ComplaintCubit>()),
+      ],
       child: const LegendComplaintsApp(),
     ),
   );
 }
 
-class LegendComplaintsApp extends StatelessWidget {
+class LegendComplaintsApp extends StatefulWidget {
   const LegendComplaintsApp({super.key});
+
+  @override
+  State<LegendComplaintsApp> createState() => _LegendComplaintsAppState();
+}
+
+class _LegendComplaintsAppState extends State<LegendComplaintsApp> {
+  // Created once, so switching language keeps the current page.
+  final _routerConfig = getIt<AppRouter>().config();
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +38,10 @@ class LegendComplaintsApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) => MaterialApp.router(
-        routerConfig: getIt<AppRouter>().config(),
-        locale: Locale("ar"),
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        supportedLocales: [Locale("en"), Locale("ar")],
+        routerConfig: _routerConfig,
+        locale: context.watch<LocaleCubit>().state,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
         title: 'Legend Kindergarten',
         theme: ThemeData(

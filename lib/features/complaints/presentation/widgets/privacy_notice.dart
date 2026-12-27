@@ -32,7 +32,7 @@ class PrivacyNotice extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "حماية الأطفال وسلامتهم النفسية والجسدية ورعايتهم وتعليمهم أساس رسالة Legend American kindergarten نرحب بالشكاوي ونفحصها بإنصاف وسرية دون تأثير على حقوق الطفل، ونؤكد الاحترام المتبادل بين أولياء الأمور وإدارة المؤسسة وجميع العاملين القائمين على حماية الأطفال ورعايتهم وتعليمهم، وتجنب الإساءة والاتهامات غير المسندة، وصون حق الشكوى والإبلاغ.",
+                context.l10n.privacyNotice,
                 style: AppStyles.textStyle(
                   fontSize: 13,
                   color: AppColors.onSurface,
@@ -43,9 +43,7 @@ class PrivacyNotice extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   children: [
-                    const TextSpan(
-                      text: '* الحقول المشار إليها بعلامة النجمة (',
-                    ),
+                    TextSpan(text: context.l10n.requiredNoteStart),
                     TextSpan(
                       text: '*',
                       style: AppStyles.textStyle(
@@ -53,9 +51,7 @@ class PrivacyNotice extends StatelessWidget {
                         weight: FontWeight.w700,
                       ),
                     ),
-                    const TextSpan(
-                      text: ') هي حقول إلزامية لإتمام تسجيل الشكوى.',
-                    ),
+                    TextSpan(text: context.l10n.requiredNoteEnd),
                   ],
                 ),
                 style: AppStyles.textStyle(

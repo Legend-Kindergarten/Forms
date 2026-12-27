@@ -6,17 +6,15 @@ final class ComplaintInitial extends ComplaintState {}
 
 final class ComplaintLoading extends ComplaintState {}
 
+enum ComplaintErrorReason { missingChoices, sendFailed }
+
 final class ComplaintError extends ComplaintState {
-  final String message;
+  final ComplaintErrorReason reason;
 
-  ComplaintError(this.message);
+  ComplaintError(this.reason);
 }
 
-final class ComplaintSuccess extends ComplaintState {
-  final String message;
-
-  ComplaintSuccess(this.message);
-}
+final class ComplaintSuccess extends ComplaintState {}
 
 final class ComplaintLoaded extends ComplaintState {
   final String? classroom;
@@ -56,10 +54,4 @@ final class ComplaintLoaded extends ComplaintState {
   }
 }
 
-final class ComplaintAgreementRequired extends ComplaintState {
-  final String message;
-
-  ComplaintAgreementRequired({
-    this.message = "يجب الموافقة على الإقرار قبل إرسال الشكوى",
-  });
-}
+final class ComplaintAgreementRequired extends ComplaintState {}

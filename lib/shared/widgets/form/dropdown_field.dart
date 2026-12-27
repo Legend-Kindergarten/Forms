@@ -30,7 +30,7 @@ class DropdownField<T> extends StatelessWidget {
         isExpanded: true,
         items: items,
         onChanged: onChanged,
-        validator: requiredField ? Validators.requiredSelection : null,
+        validator: requiredField ? context.validators.requiredSelection : null,
         icon: const Icon(Icons.expand_more_rounded, color: AppColors.outline),
         style: AppStyles.textStyle(fontSize: 14, color: AppColors.onSurface),
         decoration: AppStyles.inputDecoration(hint: hint, icon: icon),

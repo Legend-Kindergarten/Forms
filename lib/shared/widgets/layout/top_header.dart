@@ -15,18 +15,22 @@ class TopHeader extends StatelessWidget {
             children: [
               LogoTitle(logoUrl: logoUrl),
               const Spacer(),
+              const LanguageButton(),
 
-              if (!context.isInRoute(ComplaintRoute()))
+              if (!context.isInRoute(ComplaintRoute())) ...[
+                Gap(12.wd),
                 ActionButton(
-                  title: 'تقديم شكوى',
+                  title: context.l10n.openComplaintForm,
                   onPressed: () =>
                       context.router.replaceAll([ComplaintRoute()]),
-                )
-              else if (AppConstants.bookingEnabled)
+                ),
+              ] else if (AppConstants.bookingEnabled) ...[
+                Gap(12.wd),
                 ActionButton(
-                  title: 'التقديم الآن',
+                  title: context.l10n.openBookingForm,
                   onPressed: () => context.router.replaceAll([BookingRoute()]),
                 ),
+              ],
             ],
           ),
         ),

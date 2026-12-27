@@ -47,19 +47,16 @@ class _ComplaintScreenState extends State<ComplaintScreen> {
   Widget build(BuildContext context) {
     return FormPageLayout(
       scrollController: _pageController,
-      title: 'نموذج تقديم شكوى أو ملاحظة ولي أمر',
-      subTitle:
-          'نستقبل الشكاوى حرصاً على سلامة الاطفال وحماية حقوق الأسر العاملين',
-      note:
-          'حرص وسرية تامة في التعامل مع كافة الملاحظات من قِبل الإدارة الأكاديمية',
-      officeName: 'مكتب شكاوى أولياء الأمور — حضانة ليجند الأمريكية',
+      title: context.l10n.complaintTitle,
+      subTitle: context.l10n.complaintSubtitle,
+      note: context.l10n.complaintNote,
+      officeName: context.l10n.complaintOffice,
       form: BlocBuilder<ComplaintCubit, ComplaintState>(
         builder: (context, state) {
           if (state is ComplaintSuccess) {
-            return const SuccessPanel(
-              title: 'تم تسجيل الشكوى بنجاح',
-              message:
-                  'شكراً لتواصلكم معنا. تم استلام الملاحظة، وسيتم التواصل معكم عبر الوسيلة المفضلة بعد مراجعتها من الإدارة.',
+            return SuccessPanel(
+              title: context.l10n.complaintSentTitle,
+              message: context.l10n.complaintSentMessage,
             );
           }
           return ComplaintsForm(

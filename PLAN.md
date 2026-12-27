@@ -3,7 +3,7 @@
 Tracks what we are working on. Tick items as they are finished and add a line to the progress log.
 
 **Current phase:** 1, codebase cleanup
-**Next step:** publish step 3 (ask before pushing), then Arabic and English
+**Next step:** publish step 3 and the language switch (ask before pushing), then step 4
 
 ## Decisions
 
@@ -44,10 +44,13 @@ Tracks what we are working on. Tick items as they are finished and add a line to
 - [x] Let `DateField` be required and validated, and open the date picker itself
 - [ ] Publish to `main` (ask before pushing)
 
-### Next: Arabic and English
-- [ ] Add a language switch to the complaint form
+### Arabic and English
+- [x] Add a language switch to the header, starting in Arabic and remembered on the device
+- [x] Translate every text, including the hidden booking form
 - [x] Decide what is saved: always the Arabic value, whatever language the parent uses
-- [ ] Use the English complaint type labels from `complaint_types.label_en` in the "Legend Test" project
+- [x] Use the English complaint type labels from `complaint_types.label_en` in the "Legend Test" project
+- [ ] Have the school review the English texts, mainly the agreement and the privacy notice
+- [ ] Publish to `main` (ask before pushing)
 
 ### Step 4: Complaint form fixes
 - [ ] Add the "send another complaint" button, which opens a clean form
@@ -74,6 +77,7 @@ Starts when the complaints side of the admin app is done.
   - Optional: mother's name, address, bus, health and other notes
 - [ ] Decide whether the address is required when the parent asks for the bus (suggested: yes)
 - [ ] Add validation, sending and the success panel
+- [ ] Fit the language and form buttons in the header on phones, where there is no room for both
 - [ ] Turn the booking switch on, which also makes booking the base link
 
 ## When the admin database is copied to "Legend"
@@ -89,3 +93,4 @@ Starts when the complaints side of the admin app is done.
 - 2026-12-27: Step 2: booking hidden behind `AppConstants.bookingEnabled`, routes cleaned up. All links tested in the browser with booking off and on. Published to `main` as `5be57c3`.
 - 2026-12-27: Step 3: features split into clean architecture layers, shared form widgets and validators added, 8 tests added. Not published yet.
 - 2026-12-27: Checked the "Legend Test" database (read only). The form's choices and saved columns match it.
+- 2026-12-27: Arabic and English added, with tests for switching, remembering and saved values. Checked on desktop and mobile. Not published yet.

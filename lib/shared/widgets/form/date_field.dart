@@ -47,12 +47,12 @@ class DateField extends StatelessWidget {
       FieldLabel(
         label: label,
         requiredField: requiredField,
-        helper: requiredField ? null : 'اختياري',
+        helper: requiredField ? null : context.l10n.optional,
       ),
       Gap(8.hg),
       FormField<DateTime>(
         validator: requiredField
-            ? (_) => Validators.requiredSelection(value)
+            ? (_) => context.validators.requiredSelection(value)
             : null,
         builder: (field) => InkWell(
           onTap: () => _pickDate(context),

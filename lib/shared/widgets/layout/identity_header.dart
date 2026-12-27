@@ -55,8 +55,7 @@ class IdentityHeader extends StatelessWidget {
       ),
       Gap(4.hg),
       Text(
-        'حضانة ليجند الأمريكية - كفرالشيخ',
-        textDirection: TextDirection.ltr,
+        context.l10n.kindergartenPlace,
         style: AppStyles.textStyle(
           fontSize: 13,
           color: AppColors.onSurfaceVariant,

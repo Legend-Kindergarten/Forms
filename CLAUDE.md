@@ -13,6 +13,7 @@ Forms web app for Legend American Kindergarten, built with Flutter web and hoste
 
 ```
 flutter pub get
+flutter gen-l10n
 dart run build_runner build --delete-conflicting-outputs
 flutter analyze
 flutter test
@@ -35,7 +36,7 @@ flutter build web --release --base-href /Forms/
 
 ```
 lib/
-  core/                 DI, env, routing, theme, errors, validation
+  core/                 DI, env, routing, theme, errors, validation, localization
   features/<feature>/
     domain/             entities, repository interfaces, use cases
     data/               models, data sources, repository implementations
@@ -65,19 +66,21 @@ Booking has no `data` layer yet. It comes with the `bookings` table.
 
 - State: `flutter_bloc` cubits with sealed state classes.
 - Dependency injection: `get_it` with `injectable`.
-- Repositories return `Either<Failure, T>` from `dartz`. `Failure` has no text. The cubit picks the message to show.
+- Repositories return `Either<Failure, T>` from `dartz`. `Failure` and the cubit states have no text. Widgets pick the message.
 - Routing: `auto_route` with hash URLs, one route per form (`#/Complaints`, `#/Booking`). Unknown links open the default form.
 - Booking switch: `AppConstants.bookingEnabled`. While false, booking has no route or header button and every link opens complaints. Setting it to true makes booking the default page.
 - Imports: `presentation` and `shared` files import `core/manager/app_imports.dart`. Export new presentation, domain and shared files there.
 - Styling: use `AppColors`, `AppStyles` and the size extensions `.wd`, `.hg`, `.rd` and `.fs`. The mobile breakpoint is `context.isMobile` (under 600 px).
 - Forms: put checks in `Validators`. `TwoColumnFields` handles mobile and desktop widths, so pass `fullWidth` only for fields that always need a whole row.
-- UI text is Arabic and right-to-left.
+- Texts: Arabic (default) and English, in `core/localization/l10n/app_ar.arb` and `app_en.arb`. Add every new text to both, run `flutter gen-l10n`, and use `context.l10n`. Never write visible text in widgets or cubits.
+- Language: `LocaleCubit` holds it and remembers it on the device.
+- Checks come from `context.validators`, so their messages follow the language.
 - Tests: use `FakeComplaintDataSource`. Never send test data to the real database.
 
 ## Database
 
 - Two Supabase projects: "Legend" is the live one this app uses. "Legend Test" is where the admin app is being built, and its schema will be copied to "Legend" later. Check new work against both.
-- Always save the exact values in `AppConstants` (`complaintTypes`, `educationStages`, `contactPreference`), whatever language is shown. In "Legend Test", triggers match on them to set priority, confidentiality and who is notified. Renaming one means changing the database too.
+- Always save the exact values in `AppConstants` (`complaintTypes`, `educationStages`, `contactPreference`), whatever language is shown. In "Legend Test", triggers match on them to set priority, confidentiality and who is notified. Renaming one means changing the database too. The labels shown for them are in `complaint_choices.dart`.
 - The admin app depends on this schema, so do not change `complaints` or `profiles` without asking.
 - `complaints`: anyone can insert, but only with the default admin values. Only approved employees can read, update or delete.
 - Send only the parent's fields (`toSubmissionJson`). Do not chain `.select()` after a public insert, because parents have no read access.

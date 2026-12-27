@@ -7,7 +7,7 @@ final getIt = GetIt.instance;
   preferRelativeImports: true,
   asExtension: true,
 )
-void configureDependency(String env) => getIt.init(environment: env);
+Future<void> configureDependency(String env) => getIt.init(environment: env);
 
 abstract class InjectionEnv {
   static const String dev = 'dev';

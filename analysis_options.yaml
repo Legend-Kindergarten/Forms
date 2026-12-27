@@ -2,6 +2,7 @@ analyzer:
   exclude:
     - build/**
     - web/**
+    - lib/core/localization/generated/**
 include: package:flutter_lints/flutter.yaml
 
 linter:

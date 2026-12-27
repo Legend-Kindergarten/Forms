@@ -19,19 +19,15 @@ class PageFooter extends StatelessWidget {
                       spacing: 20.hg,
                       children: [
                         _FooterColumn(
-                          title: 'حضانة ليجند الأمريكية',
-                          children: const [
-                            Text(
-                              'صرح تعليمي تأسيسي يرعى ملكات الاستكشاف والقيادة في بيئة تربوية آمنة ومتطورة.',
-                            ),
-                          ],
+                          title: context.l10n.kindergartenName,
+                          children: [Text(context.l10n.footerAbout)],
                         ),
                         _FooterColumn(
-                          title: 'ساعات العمل والاستفسار',
-                          children: const [
-                            Text('الأحد - الخميس: 8:00 ص - 4:00 م'),
+                          title: context.l10n.footerHoursTitle,
+                          children: [
+                            Text(context.l10n.footerHours),
                             Text(AppConstants.email),
-                            Text('خط أولياء الأمور: ${AppConstants.phone}+'),
+                            Text(context.l10n.parentLine(AppConstants.phone)),
                           ],
                         ),
                       ],
@@ -42,21 +38,17 @@ class PageFooter extends StatelessWidget {
                         Expanded(
                           flex: 2,
                           child: _FooterColumn(
-                            title: 'حضانة ليجند الأمريكية',
-                            children: const [
-                              Text(
-                                'صرح تعليمي تأسيسي يرعى ملكات الاستكشاف والقيادة في بيئة تربوية آمنة ومتطورة.',
-                              ),
-                            ],
+                            title: context.l10n.kindergartenName,
+                            children: [Text(context.l10n.footerAbout)],
                           ),
                         ),
                         Expanded(
                           child: _FooterColumn(
-                            title: 'ساعات العمل والاستفسار',
-                            children: const [
-                              Text('الأحد - الخميس: 8:00 ص - 4:00 م'),
+                            title: context.l10n.footerHoursTitle,
+                            children: [
+                              Text(context.l10n.footerHours),
                               Text(AppConstants.email),
-                              Text('خط أولياء الأمور: ${AppConstants.phone}+'),
+                              Text(context.l10n.parentLine(AppConstants.phone)),
                             ],
                           ),
                         ),
@@ -66,7 +58,7 @@ class PageFooter extends StatelessWidget {
               const Divider(color: AppColors.tertiaryContainer),
               Gap(18.hg),
               Text(
-                'جميع الحقوق محفوظة © حضانة ليجند الأمريكية Legend American Kindergarten',
+                context.l10n.footerRights,
                 style: AppStyles.textStyle(
                   fontSize: 12,
                   color: AppColors.onPrimaryContainer,

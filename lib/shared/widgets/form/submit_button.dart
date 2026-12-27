@@ -26,7 +26,7 @@ class SubmitButton extends StatelessWidget {
               ),
             )
           : const Icon(Icons.send_rounded),
-      label: Text(isSubmitting ? 'جاري الإرسال...' : label),
+      label: Text(isSubmitting ? context.l10n.sending : label),
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.primaryContainer,
         foregroundColor: AppColors.onPrimary,

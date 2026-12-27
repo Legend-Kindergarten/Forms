@@ -31,8 +31,7 @@ class LogoTitle extends StatelessWidget {
             ),
           ),
           Text(
-            'حضانة ليجند الأمريكية',
-            textDirection: TextDirection.ltr,
+            context.l10n.logoSubtitle,
             style: AppStyles.textStyle(
               fontSize: 11,
               color: AppColors.onSurfaceVariant,
