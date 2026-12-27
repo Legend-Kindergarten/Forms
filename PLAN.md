@@ -17,6 +17,7 @@ Tracks what we are working on. Tick items as they are finished and add a line to
 | Publishing | GitHub Actions builds on a push to `source-code` and publishes to `main`. |
 | After sending a complaint | Keep the success panel and add a "send another complaint" button. |
 | Booking | A simple request. Staff follow up by WhatsApp or phone, outside this app. |
+| Saved answers | Choices are saved with the same values in both languages: Arabic for complaint type and contact, and class names such as `KG 1`. The admin database matches on them. |
 
 ## Phase 1: codebase cleanup
 
@@ -45,7 +46,8 @@ Tracks what we are working on. Tick items as they are finished and add a line to
 
 ### Next: Arabic and English
 - [ ] Add a language switch to the complaint form
-- [ ] Decide what is saved for the class, complaint type and contact choices (today the Arabic text itself is saved)
+- [x] Decide what is saved: always the Arabic value, whatever language the parent uses
+- [ ] Use the English complaint type labels from `complaint_types.label_en` in the "Legend Test" project
 
 ### Step 4: Complaint form fixes
 - [ ] Add the "send another complaint" button, which opens a clean form
@@ -74,9 +76,16 @@ Starts when the complaints side of the admin app is done.
 - [ ] Add validation, sending and the success panel
 - [ ] Turn the booking switch on, which also makes booking the base link
 
+## When the admin database is copied to "Legend"
+
+- [ ] Convert the existing complaints: old status names, and test values such as `kg2` and `activities`
+- [ ] Update the status values in the `Complaint` entity to `new`, `in_progress`, `resolved`, and remove `parentFollowUp`
+- [ ] Send a test complaint from the live form
+
 ## Progress log
 
 - 2026-12-27: Interview finished, plan agreed, `PLAN.md` and `CLAUDE.md` created.
 - 2026-12-27: Step 1: work committed, remote changed to `Forms`, site rebuilt for `/Forms/` and tested locally. Published to `main` as `e7337b6`.
 - 2026-12-27: Step 2: booking hidden behind `AppConstants.bookingEnabled`, routes cleaned up. All links tested in the browser with booking off and on. Published to `main` as `5be57c3`.
 - 2026-12-27: Step 3: features split into clean architecture layers, shared form widgets and validators added, 8 tests added. Not published yet.
+- 2026-12-27: Checked the "Legend Test" database (read only). The form's choices and saved columns match it.

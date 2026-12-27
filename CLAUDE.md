@@ -76,6 +76,8 @@ Booking has no `data` layer yet. It comes with the `bookings` table.
 
 ## Database
 
+- Two Supabase projects: "Legend" is the live one this app uses. "Legend Test" is where the admin app is being built, and its schema will be copied to "Legend" later. Check new work against both.
+- Always save the exact values in `AppConstants` (`complaintTypes`, `educationStages`, `contactPreference`), whatever language is shown. In "Legend Test", triggers match on them to set priority, confidentiality and who is notified. Renaming one means changing the database too.
 - The admin app depends on this schema, so do not change `complaints` or `profiles` without asking.
 - `complaints`: anyone can insert, but only with the default admin values. Only approved employees can read, update or delete.
 - Send only the parent's fields (`toSubmissionJson`). Do not chain `.select()` after a public insert, because parents have no read access.
