@@ -3,7 +3,7 @@
 Tracks what we are working on. Tick items as they are finished and add a line to the progress log.
 
 **Current phase:** 1, codebase cleanup
-**Next step:** publish the step 1 build, then step 2
+**Next step:** 2
 
 ## Decisions
 
@@ -23,8 +23,8 @@ Tracks what we are working on. Tick items as they are finished and add a line to
 ### Step 1: Fix the live site and save current work
 - [x] Commit the current uncommitted changes as a starting point
 - [x] Point the local git remote at the renamed `Forms` repo
-- [x] Rebuild with `--base-href /Forms/` (the live build still uses `/App/`, which returns 404). Committed on the local branch `fix-base-path`, based on `main`
-- [ ] Publish to `main` (ask before pushing) and check that the live site loads
+- [x] Rebuild with `--base-href /Forms/` (the old build used `/App/`, which returned 404)
+- [x] Publish to `main` (ask before pushing) and check that the live site loads
 
 ### Step 2: Routing
 - [ ] Add one switch that hides booking, including its header button and direct link
@@ -67,4 +67,4 @@ Starts when the complaints side of the admin app is done.
 ## Progress log
 
 - 2026-12-27: Interview finished, plan agreed, `PLAN.md` and `CLAUDE.md` created.
-- 2026-12-27: Step 1: work committed, remote changed to `Forms`, site rebuilt for `/Forms/` and tested locally. Not published yet.
+- 2026-12-27: Step 1: work committed, remote changed to `Forms`, site rebuilt for `/Forms/` and tested locally. Published to `main` as `e7337b6`.
