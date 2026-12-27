@@ -203,6 +203,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get complaintSentTitle => 'تم تسجيل الشكوى بنجاح';
 
   @override
+  String get sendAnotherComplaint => 'إرسال شكوى أخرى';
+
+  @override
   String get complaintSentMessage =>
       'شكراً لتواصلكم معنا. تم استلام الملاحظة، وسيتم التواصل معكم عبر الوسيلة المفضلة بعد مراجعتها من الإدارة.';
 

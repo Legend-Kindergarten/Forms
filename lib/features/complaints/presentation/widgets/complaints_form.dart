@@ -70,17 +70,6 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
     super.dispose();
   }
 
-  void _resetForm() {
-    formKey.currentState?.reset();
-
-    parentNameController.clear();
-    phoneController.clear();
-    childNameController.clear();
-    detailsController.clear();
-    desiredActionController.clear();
-    additionalNotesController.clear();
-  }
-
   @override
   Widget build(BuildContext context) {
     return FormCard(
@@ -95,7 +84,6 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                 showCloseIcon: true,
               ),
             );
-            _resetForm();
           }
           if (state is ComplaintError) {
             ScaffoldMessenger.of(context).showSnackBar(

@@ -452,6 +452,12 @@ abstract class AppLocalizations {
   /// **'تم تسجيل الشكوى بنجاح'**
   String get complaintSentTitle;
 
+  /// No description provided for @sendAnotherComplaint.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال شكوى أخرى'**
+  String get sendAnotherComplaint;
+
   /// No description provided for @complaintSentMessage.
   ///
   /// In ar, this message translates to:

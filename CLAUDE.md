@@ -74,7 +74,8 @@ Booking has no `data` layer yet. It comes with the `bookings` table.
 
 ## Conventions
 
-- State: `flutter_bloc` cubits with sealed state classes.
+- State: `flutter_bloc` cubits with sealed state classes. Form cubits are `@injectable` and belong to their page: the screen implements `AutoRouteWrapper` and provides the cubit in `wrappedRoute`. Only `LocaleCubit` is app-wide.
+- After sending: `SuccessPanel` replaces the form, and its button resets the cubit, which builds a new, empty form.
 - Dependency injection: `get_it` with `injectable`.
 - Repositories return `Either<Failure, T>` from `dartz`. `Failure` and the cubit states have no text. Widgets pick the message.
 - Routing: `auto_route` with hash URLs, one route per form (`#/Complaints`, `#/Booking`). Unknown links open the default form.
@@ -85,7 +86,7 @@ Booking has no `data` layer yet. It comes with the `bookings` table.
 - Texts: Arabic (default) and English, in `core/localization/l10n/app_ar.arb` and `app_en.arb`. Add every new text to both, run `flutter gen-l10n`, and use `context.l10n`. Never write visible text in widgets or cubits.
 - Language: `LocaleCubit` holds it and remembers it on the device.
 - Checks come from `context.validators`, so their messages follow the language.
-- Tests: use `FakeComplaintDataSource`. Never send test data to the real database.
+- Tests: use `FakeComplaintDataSource`, and register the cubit in `getIt` because the screen gets it from there. Never send test data to the real database.
 
 ## Database
 

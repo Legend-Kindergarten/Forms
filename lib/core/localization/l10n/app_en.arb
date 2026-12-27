@@ -61,6 +61,7 @@
   "chooseClassAndType": "Please choose the class and the complaint type.",
   "complaintSent": "Your complaint was sent",
   "complaintSentTitle": "Your complaint has been registered",
+  "sendAnotherComplaint": "Send another complaint",
   "complaintSentMessage": "Thank you for contacting us. We have received your feedback, and we will contact you in your preferred way after the administration has reviewed it.",
 
   "typeSafety": "Child safety or mistreatment",

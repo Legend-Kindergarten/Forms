@@ -25,16 +25,14 @@ void main() {
     SharedPreferences.setMockInitialValues({'language': ?savedLanguage});
     locale = LocaleCubit(await SharedPreferences.getInstance());
     addTearDown(locale.close);
+    getIt.registerFactory(
+      () => ComplaintCubit(SubmitComplaint(ComplaintRepoImpl(source))),
+    );
+    addTearDown(getIt.reset);
     final router = AppRouter(bookingEnabled: false).config();
     await tester.pumpWidget(
-      MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: locale),
-          BlocProvider(
-            create: (_) =>
-                ComplaintCubit(SubmitComplaint(ComplaintRepoImpl(source))),
-          ),
-        ],
+      BlocProvider.value(
+        value: locale,
         child: ScreenUtilInit(
           designSize: const Size(1440, 1024),
           builder: (_, _) => BlocBuilder<LocaleCubit, Locale>(
@@ -108,6 +106,82 @@ void main() {
     expect(source.sent.single, containsPair('complaint_type', 'باص'));
     expect(find.byType(SuccessPanel), findsOneWidget);
   });
+
+  for (final language in ['ar', 'en']) {
+    testWidgets('a second complaint starts clean and sends ($language)', (
+      tester,
+    ) async {
+      await openForm(tester, savedLanguage: language);
+      final l10n = lookupAppLocalizations(Locale(language));
+
+      Future<void> fillRequired(String name, String stage, String type) async {
+        await tester.enterText(textField(l10n.parentNameLabel), name);
+        await tester.enterText(textField(l10n.phoneLabel), '01012345678');
+        await tester.enterText(textField(l10n.childNameLabel), 'Child');
+        await tester.enterText(textField(l10n.detailsLabel), 'Details');
+        await choose(tester, l10n.classroomLabel, stage);
+        await choose(tester, l10n.complaintTypeLabel, type);
+      }
+
+      // Fill every field, so that anything left over is noticed.
+      await fillRequired('First', 'KG 1', l10n.typeBus);
+      await choose(tester, l10n.contactLabel, l10n.contactCall);
+      await choose(tester, l10n.calledBeforeLabel, l10n.yes);
+      await tester.enterText(textField(l10n.desiredActionLabel), 'Action');
+      await tester.enterText(textField(l10n.additionalNotesLabel), 'Notes');
+      await tester.tap(find.text(l10n.incidentDateHint));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find
+            .descendant(
+              of: find.byType(DatePickerDialog),
+              matching: find.byType(TextButton),
+            )
+            .last,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.incidentDateHint), findsNothing);
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      await submit(tester);
+      expect(source.sent, hasLength(1));
+
+      await tester.tap(find.text(l10n.sendAnotherComplaint));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SuccessPanel), findsNothing);
+      final fields = tester.widgetList<EditableText>(find.byType(EditableText));
+      expect(fields, hasLength(6));
+      expect(fields.map((field) => field.controller.text), everyElement(''));
+      expect(find.text('KG 1'), findsNothing);
+      expect(find.text(l10n.typeBus), findsNothing);
+      expect(find.text(l10n.contactAny), findsOneWidget);
+      expect(find.text(l10n.no), findsOneWidget);
+      expect(find.text(l10n.incidentDateHint), findsOneWidget);
+      expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isFalse);
+      expect(find.text(l10n.requiredField), findsNothing);
+
+      // The agreement is needed again.
+      await fillRequired('Second', 'KG 2', l10n.typeOther);
+      await submit(tester);
+      expect(source.sent, hasLength(1));
+
+      await tester.tap(find.byType(Checkbox));
+      await tester.pumpAndSettle();
+      await submit(tester);
+
+      expect(source.sent, hasLength(2));
+      expect(source.sent.last, containsPair('parent_name', 'Second'));
+      expect(source.sent.last, containsPair('classroom', 'KG 2'));
+      expect(source.sent.last, containsPair('complaint_type', 'اخرى'));
+      expect(source.sent.last, containsPair('called_before', false));
+      expect(
+        source.sent.last,
+        containsPair('contact_preference', AppConstants.contactPreference[0]),
+      );
+      expect(find.byType(SuccessPanel), findsOneWidget);
+    });
+  }
 
   testWidgets('a failed send keeps the answers', (tester) async {
     await openForm(tester);

@@ -205,6 +205,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get complaintSentTitle => 'Your complaint has been registered';
 
   @override
+  String get sendAnotherComplaint => 'Send another complaint';
+
+  @override
   String get complaintSentMessage =>
       'Thank you for contacting us. We have received your feedback, and we will contact you in your preferred way after the administration has reviewed it.';
 

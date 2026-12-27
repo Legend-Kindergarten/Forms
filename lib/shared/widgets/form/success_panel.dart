@@ -1,9 +1,17 @@
 import '../../../core/manager/app_imports.dart';
 
 class SuccessPanel extends StatelessWidget {
-  const SuccessPanel({super.key, required this.title, required this.message});
+  const SuccessPanel({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.actionLabel,
+    required this.onAction,
+  });
   final String title;
   final String message;
+  final String actionLabel;
+  final VoidCallback onAction;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -58,6 +66,27 @@ class SuccessPanel extends StatelessWidget {
               fontSize: 15,
               color: AppColors.onSurfaceVariant,
               height: 1.8,
+            ),
+          ),
+        ),
+        Gap(28.hg),
+        SizedBox(
+          height: 56.hg,
+          child: OutlinedButton.icon(
+            onPressed: onAction,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(actionLabel),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.primaryContainer,
+              side: const BorderSide(color: AppColors.primaryContainer),
+              padding: EdgeInsets.symmetric(horizontal: 36.wd),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.rd),
+              ),
+              textStyle: AppStyles.textStyle(
+                fontSize: 16,
+                weight: FontWeight.w700,
+              ),
             ),
           ),
         ),

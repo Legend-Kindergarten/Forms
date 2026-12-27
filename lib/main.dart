@@ -10,11 +10,8 @@ Future<void> main() async {
   );
 
   runApp(
-    MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => getIt<LocaleCubit>()),
-        BlocProvider(create: (context) => getIt<ComplaintCubit>()),
-      ],
+    BlocProvider(
+      create: (context) => getIt<LocaleCubit>(),
       child: const LegendComplaintsApp(),
     ),
   );

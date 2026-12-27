@@ -2,27 +2,18 @@ import '../../../../core/manager/app_imports.dart';
 
 part 'complaint_state.dart';
 
-@lazySingleton
+@injectable
 class ComplaintCubit extends Cubit<ComplaintState> {
   final SubmitComplaint _submitComplaint;
 
-  ComplaintCubit(this._submitComplaint)
-    : super(
-        ComplaintLoaded(
-          classroom: null,
-          complaintType: null,
-          incidentDate: null,
-          calledBefore: false,
-          isAgreed: false,
-        ),
-      );
+  ComplaintCubit(this._submitComplaint) : super(ComplaintLoaded());
 
   Future<void> submitComplaint(Complaint complaint) async {
     if (state is! ComplaintLoaded) return;
 
     final currentState = state as ComplaintLoaded;
 
-    if (currentState.classroom == "" || currentState.complaintType == "") {
+    if (currentState.classroom == null || currentState.complaintType == null) {
       emit(ComplaintError(ComplaintErrorReason.missingChoices));
       emit(currentState.copyWith());
       return;
@@ -37,6 +28,8 @@ class ComplaintCubit extends Cubit<ComplaintState> {
     emit(ComplaintLoading());
 
     final result = await _submitComplaint(complaint);
+    // The parent may have left the page while it was sending.
+    if (isClosed) return;
 
     result.fold((failure) {
       emit(ComplaintError(ComplaintErrorReason.sendFailed));
@@ -74,15 +67,6 @@ class ComplaintCubit extends Cubit<ComplaintState> {
     }
   }
 
-  void resetComplaintAttributes() {
-    emit(
-      ComplaintLoaded(
-        classroom: null,
-        complaintType: null,
-        contactPreference: 'call',
-        incidentDate: null,
-        calledBefore: false,
-      ),
-    );
-  }
+  /// Starts a new, empty complaint.
+  void resetComplaintAttributes() => emit(ComplaintLoaded());
 }

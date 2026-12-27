@@ -37,7 +37,7 @@ class ComplaintRoute extends PageRouteInfo<void> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const ComplaintScreen();
+      return WrappedRoute(child: const ComplaintScreen());
     },
   );
 }

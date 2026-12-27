@@ -54,7 +54,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i930.SubmitComplaint>(
       () => _i930.SubmitComplaint(gh<_i999.ComplaintRepo>()),
     );
-    gh.lazySingleton<_i1061.ComplaintCubit>(
+    gh.factory<_i1061.ComplaintCubit>(
       () => _i1061.ComplaintCubit(gh<_i1038.SubmitComplaint>()),
     );
     return this;

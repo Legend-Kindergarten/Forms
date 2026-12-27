@@ -3,8 +3,12 @@ import 'package:flutter/rendering.dart';
 import '../../../../core/manager/app_imports.dart';
 
 @RoutePage()
-class ComplaintScreen extends StatefulWidget {
+class ComplaintScreen extends StatefulWidget implements AutoRouteWrapper {
   const ComplaintScreen({super.key});
+
+  @override
+  Widget wrappedRoute(BuildContext context) =>
+      BlocProvider(create: (context) => getIt<ComplaintCubit>(), child: this);
 
   @override
   State<ComplaintScreen> createState() => _ComplaintScreenState();
@@ -37,6 +41,11 @@ class _ComplaintScreenState extends State<ComplaintScreen> {
     );
   }
 
+  void _startNewComplaint() {
+    context.read<ComplaintCubit>().resetComplaintAttributes();
+    _pageController.jumpTo(0);
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -57,6 +66,8 @@ class _ComplaintScreenState extends State<ComplaintScreen> {
             return SuccessPanel(
               title: context.l10n.complaintSentTitle,
               message: context.l10n.complaintSentMessage,
+              actionLabel: context.l10n.sendAnotherComplaint,
+              onAction: _startNewComplaint,
             );
           }
           return ComplaintsForm(

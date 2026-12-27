@@ -2,8 +2,6 @@ part of 'complaint_cubit.dart';
 
 sealed class ComplaintState {}
 
-final class ComplaintInitial extends ComplaintState {}
-
 final class ComplaintLoading extends ComplaintState {}
 
 enum ComplaintErrorReason { missingChoices, sendFailed }
@@ -25,11 +23,11 @@ final class ComplaintLoaded extends ComplaintState {
   final bool isAgreed;
 
   ComplaintLoaded({
-    required this.classroom,
-    required this.complaintType,
+    this.classroom,
+    this.complaintType,
     this.contactPreference = "لا توجد أفضلية (وفق ما تراه الإدارة)",
-    required this.incidentDate,
-    required this.calledBefore,
+    this.incidentDate,
+    this.calledBefore = false,
     this.isAgreed = false,
   });
 
