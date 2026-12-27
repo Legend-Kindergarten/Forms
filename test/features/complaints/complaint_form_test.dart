@@ -1,20 +1,15 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:legend_complaint_form/core/manager/app_imports.dart';
 import 'package:legend_complaint_form/features/complaints/data/repositories/complaint_repo_impl.dart';
 
+import '../../load_app_font.dart';
 import 'fake_complaint_data_source.dart';
 
 void main() {
   late FakeComplaintDataSource source;
   late LocaleCubit locale;
 
-  // The default test font is much wider than the real one.
-  setUpAll(() async {
-    final font = FontLoader('IBMPlexSansArabic')
-      ..addFont(rootBundle.load('assets/fonts/IBMPlexSansArabic-Regular.ttf'));
-    await font.load();
-  });
+  setUpAll(loadAppFont);
 
   Future<void> openForm(WidgetTester tester, {String? savedLanguage}) async {
     tester.view.physicalSize = const Size(1440, 3000);

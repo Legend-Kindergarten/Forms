@@ -3,7 +3,7 @@
 Tracks what we are working on. Tick items as they are finished and add a line to the progress log.
 
 **Current phase:** 1, codebase cleanup
-**Next step:** 5
+**Next step:** 5, first run of the publishing workflow (ask before pushing `source-code`)
 
 ## Decisions
 
@@ -69,16 +69,16 @@ Done when: a parent can send two complaints in a row without reloading, in both 
 
 ### Step 5: Tests and publishing
 - [x] Test the validators, complaint repo and complaint form
-- [ ] Test the routes with `AppRouter(bookingEnabled: ...)`: base link, `/Complaints`, `/Booking` and an unknown link, with booking off and on. The expected results are in "Links" below.
-- [ ] Copy the custom favicon from `main` to `web/favicon.png` in a small size (the one on `main` is 1799 x 1799 and 2.2 MB)
-- [ ] Set the title and description in `web/index.html` and `web/manifest.json` (the title on `main` is misspelled "Legend Kindergarte"). Ask the owner for the exact title.
+- [x] Test the routes with `AppRouter(bookingEnabled: ...)`: base link, `/Complaints`, `/Booking` and an unknown link, with booking off and on. The expected results are in "Links" below.
+- [x] Copy the custom favicon from `main` to `web/favicon.png` in a small size (the one on `main` is 1799 x 1799 and 2.2 MB)
+- [x] Set the title and description in `web/index.html` and `web/manifest.json` (the title on `main` is misspelled "Legend Kindergarte"). The owner chose "Legend | Complaints Form", with a different title for each form.
 - [ ] Add the GitHub Actions workflow: on a push to `source-code`, run analyze and tests, build with `--base-href /Forms/`, and publish the build to `main`
   - Use the Flutter version the project is built with now, 3.50.1.
-  - `env.g.dart` is committed, so a plain build needs no secrets. Secrets are needed only if the workflow runs `build_runner`. Settle this with the owner first.
+  - `env.g.dart` is committed, so a plain build needs no secrets. The owner agreed to build from it.
   - Check that a push made by the workflow triggers the GitHub Pages build. If it doesn't, publish through the Pages actions instead.
   - Ask before the first run, because it changes the live site.
-- [ ] Add the Supabase values as repository secrets, if the workflow needs them (done by the repo owner)
-- [ ] Rewrite the outdated README
+- [x] Add the Supabase values as repository secrets: not needed
+- [x] Rewrite the outdated README
 - [ ] Update "Publishing by hand" in `CLAUDE.md` once the workflow works
 
 Done when: a push to `source-code` updates the live site, and the title and favicon come from `web/`.
@@ -105,7 +105,8 @@ Starts when the complaints side of the admin app is done.
 - [ ] Decide whether the address is required when the parent asks for the bus (suggested: yes)
 - [ ] Add validation, sending and the success panel
 - [ ] Fit the language and form buttons in the header on phones, where there is no room for both
-- [ ] Turn the booking switch on, which also makes booking the base link
+- [ ] Confirm the booking page title, now "Legend | Booking Form"
+- [ ] Turn the booking switch on, which also makes booking the base link. Update the title and description in `web/index.html` and `web/manifest.json` to suit both forms.
 
 ## When the admin database is copied to "Legend"
 
@@ -123,3 +124,4 @@ Starts when the complaints side of the admin app is done.
 - 2026-12-27: Arabic and English added, with tests for switching, remembering and saved values. Checked on desktop and mobile. Published to `main` as `fbe38ee`.
 - 2026-12-27: The owner tested the live form by hand and confirmed it works. Notes for steps 4 and 5 written for a new session.
 - 2026-12-27: Step 4: "send another complaint" button added, and the complaint cubit now belongs to the page. Tested with two complaints in a row in both languages, and checked on desktop and mobile with fake data. Published to `main` as `d974bdf`.
+- 2026-12-27: Step 5: route tests, page titles, small favicon, Legend home screen icons, publishing workflow and new README added. The workflow's build and publish commands were tried in a clean copy without `.env`. It has not run on GitHub yet.

@@ -21,6 +21,7 @@
   "phoneLabel": "Contact phone number",
   "sendFailed": "Sorry, we could not send your request. Please try again in a little while.",
 
+  "complaintPageTitle": "Legend | Complaints Form",
   "complaintTitle": "Parent complaint or feedback form",
   "complaintSubtitle": "We welcome complaints to keep children safe and to protect the rights of families and staff",
   "complaintNote": "All feedback is handled by the academic administration with care and full confidentiality",
@@ -77,6 +78,7 @@
   "contactWhatsApp": "Official WhatsApp message",
   "contactCall": "Direct phone call",
 
+  "bookingPageTitle": "Legend | Booking Form",
   "bookingTitle": "Application and booking form",
   "bookingSubtitle": "We are happy to receive your application and look forward to your child joining the Legend family",
   "bookingNote": "We review every application and contact parents to complete the booking.",

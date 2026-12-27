@@ -21,6 +21,7 @@ class _BookingScreenState extends State<BookingScreen> {
   Widget build(BuildContext context) {
     return FormPageLayout(
       scrollController: _pageController,
+      pageTitle: context.l10n.bookingPageTitle,
       title: context.l10n.bookingTitle,
       subTitle: context.l10n.bookingSubtitle,
       note: context.l10n.bookingNote,

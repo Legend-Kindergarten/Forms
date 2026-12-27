@@ -40,7 +40,7 @@ class _LegendComplaintsAppState extends State<LegendComplaintsApp> {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         debugShowCheckedModeBanner: false,
-        title: 'Legend Kindergarten',
+        // No title here: FormPageLayout sets one for each form.
         theme: ThemeData(
           useMaterial3: true,
           scaffoldBackgroundColor: AppColors.background,

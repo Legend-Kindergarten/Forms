@@ -56,6 +56,7 @@ class _ComplaintScreenState extends State<ComplaintScreen> {
   Widget build(BuildContext context) {
     return FormPageLayout(
       scrollController: _pageController,
+      pageTitle: context.l10n.complaintPageTitle,
       title: context.l10n.complaintTitle,
       subTitle: context.l10n.complaintSubtitle,
       note: context.l10n.complaintNote,

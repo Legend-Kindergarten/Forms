@@ -25,22 +25,21 @@ flutter build web --release --base-href /Forms/
 - Code generation needs a `.env` file with `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Never commit `.env`. A new clone or worktree does not have it, but `env.g.dart` is committed, so building and testing still work without it.
 - The base path must match the GitHub repo name, `Forms`. Otherwise the live page cannot load its files.
 - In Git Bash, set `MSYS_NO_PATHCONV=1` before the build command, or `/Forms/` is turned into a Windows path. PowerShell is fine.
-- The custom page title and favicon exist only on `main`, not in `web/`. Keep them when publishing a new build until step 5 moves them into the source.
 
 ## Branches
 
 - `source-code`: the Flutter source. Work here.
 - `main`: only the built web files, served by GitHub Pages. Never merge source into it, and ask before pushing to it.
 
-## Publishing by hand
+## Publishing
 
-Until the workflow in step 5 exists. Always ask the owner first.
+Pushing to `source-code` changes the live site, so ask the owner before pushing. Changes to `.md` files alone do not publish.
 
-1. Commit everything, then run the release build above.
-2. Check out `origin/main` in a temporary git worktree. The local `main` branch is out of date.
-3. Replace its files with `build/web`, but keep `index.html` and `favicon.png` from `main`.
-4. Commit and push to `main`. GitHub Pages takes about a minute, and browsers may keep the old version for 10 minutes.
-5. Open the live site and check it, then update `PLAN.md`.
+- `.github/workflows/publish.yml` runs analyze and tests, builds, pushes the build to `main`, starts the GitHub Pages build and waits until the live site has it.
+- It uses the committed generated code, including `env.g.dart`, so it needs no secrets. Commit generated files after changing them.
+- When upgrading Flutter, change the version in the workflow too.
+- Browsers may keep the old version for 10 minutes.
+- By hand, only if the workflow is broken: run the release build, check out `origin/main` in a temporary git worktree, replace all its files with `build/web`, then commit and push to `main`.
 
 ## Structure
 
@@ -81,6 +80,7 @@ Booking has no `data` layer yet. It comes with the `bookings` table.
 - Routing: `auto_route` with hash URLs, one route per form (`#/Complaints`, `#/Booking`). Unknown links open the default form.
 - Booking switch: `AppConstants.bookingEnabled`. While false, booking has no route or header button and every link opens complaints. Setting it to true makes booking the default page.
 - Imports: `presentation` and `shared` files import `core/manager/app_imports.dart`. Export new presentation, domain and shared files there.
+- Page titles: each form passes its `pageTitle` to `FormPageLayout`. The title in `web/index.html` shows only until the app loads, and is the same for every link.
 - Styling: use `AppColors`, `AppStyles` and the size extensions `.wd`, `.hg`, `.rd` and `.fs`. The mobile breakpoint is `context.isMobile` (under 600 px).
 - Forms: put checks in `Validators`. `TwoColumnFields` handles mobile and desktop widths, so pass `fullWidth` only for fields that always need a whole row.
 - Texts: Arabic (default) and English, in `core/localization/l10n/app_ar.arb` and `app_en.arb`. Add every new text to both, run `flutter gen-l10n`, and use `context.l10n`. Never write visible text in widgets or cubits.

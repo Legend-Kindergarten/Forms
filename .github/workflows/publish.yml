@@ -1,0 +1,71 @@
+# Checks, builds and publishes the site after every push to source-code.
+# The built files go to main, which GitHub Pages serves.
+name: Publish site
+
+on:
+  push:
+    branches: [source-code]
+    paths-ignore: ['**.md']
+
+permissions:
+  contents: write # push the build to main
+  pages: write # start the GitHub Pages build
+
+# One at a time, so an older build never replaces a newer one.
+concurrency:
+  group: publish-site
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      # Generated code, including env.g.dart, is committed. No secrets needed.
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --release --base-href /Forms/
+
+      - name: Push the build to main
+        run: |
+          site="$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin main
+          git worktree add --detach "$site" FETCH_HEAD
+          git -C "$site" rm -rq .
+          cp -r build/web/. "$site"
+          git -C "$site" add -A
+          if git -C "$site" diff --cached --quiet; then
+            echo "The site is already up to date."
+          else
+            git -C "$site" commit -q -m "Publish ${GITHUB_SHA::7}"
+            git push origin "$(git -C "$site" rev-parse HEAD):refs/heads/main"
+          fi
+
+      # A push made with the workflow's own token may not start a Pages build.
+      - name: Start the GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Wait until the live site has this build
+        run: |
+          url="https://legend-kindergarten.github.io/Forms/main.dart.js"
+          for try in $(seq 1 30); do
+            if curl -sf "$url?t=$GITHUB_RUN_ID-$try" | cmp -s - build/web/main.dart.js; then
+              echo "The new version is live."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The live site does not have the new version after 5 minutes."
+          exit 1

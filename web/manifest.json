@@ -1,11 +1,11 @@
 {
-    "name": "legend_complaint_form",
-    "short_name": "legend_complaint_form",
+    "name": "Legend | Complaints Form",
+    "short_name": "Legend",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "نموذج تقديم شكوى أو ملاحظة ولي أمر - حضانة ليجند الأمريكية",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

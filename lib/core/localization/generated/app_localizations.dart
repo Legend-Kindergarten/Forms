@@ -212,6 +212,12 @@ abstract class AppLocalizations {
   /// **'عذرًا، لم نتمكن من إرسال طلبك. يُرجى المحاولة مرة أخرى بعد قليل.'**
   String get sendFailed;
 
+  /// No description provided for @complaintPageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'Legend | Complaints Form'**
+  String get complaintPageTitle;
+
   /// No description provided for @complaintTitle.
   ///
   /// In ar, this message translates to:
@@ -535,6 +541,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتصال هاتفي مباشر'**
   String get contactCall;
+
+  /// No description provided for @bookingPageTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'Legend | Booking Form'**
+  String get bookingPageTitle;
 
   /// No description provided for @bookingTitle.
   ///

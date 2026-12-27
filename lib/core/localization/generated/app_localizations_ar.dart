@@ -71,6 +71,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'عذرًا، لم نتمكن من إرسال طلبك. يُرجى المحاولة مرة أخرى بعد قليل.';
 
   @override
+  String get complaintPageTitle => 'Legend | Complaints Form';
+
+  @override
   String get complaintTitle => 'نموذج تقديم شكوى أو ملاحظة ولي أمر';
 
   @override
@@ -244,6 +247,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contactCall => 'اتصال هاتفي مباشر';
+
+  @override
+  String get bookingPageTitle => 'Legend | Booking Form';
 
   @override
   String get bookingTitle => 'نموذج التقديم والحجز';

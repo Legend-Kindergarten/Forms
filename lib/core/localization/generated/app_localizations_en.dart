@@ -71,6 +71,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sorry, we could not send your request. Please try again in a little while.';
 
   @override
+  String get complaintPageTitle => 'Legend | Complaints Form';
+
+  @override
   String get complaintTitle => 'Parent complaint or feedback form';
 
   @override
@@ -246,6 +249,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactCall => 'Direct phone call';
+
+  @override
+  String get bookingPageTitle => 'Legend | Booking Form';
 
   @override
   String get bookingTitle => 'Application and booking form';
