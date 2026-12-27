@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/manager/app_imports.dart';
@@ -28,7 +30,8 @@ class LegendComplaintsApp extends StatelessWidget {
       designSize: const Size(1440, 1024),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (context, child) => MaterialApp(
+      builder: (context, child) => MaterialApp.router(
+        routerConfig: getIt<AppRouter>().config(),
         locale: Locale("ar"),
         localizationsDelegates: [
           GlobalMaterialLocalizations.delegate,
@@ -36,7 +39,7 @@ class LegendComplaintsApp extends StatelessWidget {
         ],
         supportedLocales: [Locale("en"), Locale("ar")],
         debugShowCheckedModeBanner: false,
-        title: 'Legend Kindergarten | Complaints',
+        title: 'Legend Kindergarten',
         theme: ThemeData(
           useMaterial3: true,
           scaffoldBackgroundColor: AppColors.background,
@@ -49,9 +52,7 @@ class LegendComplaintsApp extends StatelessWidget {
           ),
           fontFamily: "IBMPlexSansArabic",
         ),
-        home: child,
       ),
-      child: const ComplaintScreen(),
     );
   }
 }

@@ -28,6 +28,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
     gh.lazySingleton<_i1038.SupabaseClient>(() => appModule.supabaseClient);
+    gh.lazySingleton<_i1038.AppRouter>(() => appModule.appRouter);
     gh.lazySingleton<_i237.ComplaintRepo>(
       () => _i237.ComplaintRepo(gh<_i1038.SupabaseClient>()),
     );

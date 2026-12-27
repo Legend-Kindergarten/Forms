@@ -7,11 +7,13 @@ class DateField extends StatelessWidget {
     required this.value,
     required this.onTap,
     this.fullWidth = false,
+    required this.hint
   });
   final String label;
   final DateTime? value;
   final VoidCallback onTap;
   final bool fullWidth;
+  final String hint;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -28,7 +30,7 @@ class DateField extends StatelessWidget {
           ),
           child: Text(
             value == null
-                ? 'اختر تاريخ الموقف'
+                ? hint
                 : '${value!.day}/${value!.month}/${value!.year}',
             style: AppStyles.textStyle(
               fontSize: 14,

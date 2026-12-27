@@ -1,8 +1,14 @@
-import '../../../../core/manager/app_imports.dart';
+import '../../core/manager/app_imports.dart';
 
 class IdentityHeader extends StatelessWidget {
-  const IdentityHeader({super.key, required this.logoUrl});
-  final String logoUrl;
+  const IdentityHeader({
+    super.key,
+    required this.logoUrl,
+    required this.title,
+    required this.subTitle,
+    required this.note,
+  });
+  final String logoUrl, title, subTitle, note;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -68,7 +74,7 @@ class IdentityHeader extends StatelessWidget {
       ),
       Gap(18.hg),
       Text(
-        'نموذج تقديم شكوى أو ملاحظة ولي أمر',
+        title,
         textAlign: TextAlign.center,
         style: AppStyles.textStyle(
           fontSize: 34,
@@ -80,7 +86,7 @@ class IdentityHeader extends StatelessWidget {
       ConstrainedBox(
         constraints: BoxConstraints(maxWidth: 680.wd),
         child: Text(
-          "نستقبل الشكاوى حرصاً على سلامة الاطفال وحماية حقوق الأسر العاملين",
+          subTitle,
           textAlign: TextAlign.center,
           style: AppStyles.textStyle(
             fontSize: 17,
@@ -108,7 +114,7 @@ class IdentityHeader extends StatelessWidget {
               ),
               Gap(8.wd),
               Text(
-                'حرص وسرية تامة في التعامل مع كافة الملاحظات من قِبل الإدارة الأكاديمية',
+                note,
                 style: AppStyles.textStyle(
                   fontSize: 13,
                   color: AppColors.primaryContainer,

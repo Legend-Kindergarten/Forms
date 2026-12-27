@@ -2,6 +2,7 @@ import 'package:flutter/rendering.dart';
 
 import '../../../../core/manager/app_imports.dart';
 
+@RoutePage()
 class ComplaintScreen extends StatefulWidget {
   const ComplaintScreen({super.key});
 
@@ -64,7 +65,14 @@ class _ComplaintScreenState extends State<ComplaintScreen> {
                     constraints: BoxConstraints(maxWidth: 1040.wd),
                     child: Column(
                       children: [
-                        IdentityHeader(logoUrl: AppAssets.legendLogo),
+                        IdentityHeader(
+                          logoUrl: AppAssets.legendLogo,
+                          title: 'نموذج تقديم شكوى أو ملاحظة ولي أمر',
+                          subTitle:
+                              "نستقبل الشكاوى حرصاً على سلامة الاطفال وحماية حقوق الأسر العاملين",
+                          note:
+                              'حرص وسرية تامة في التعامل مع كافة الملاحظات من قِبل الإدارة الأكاديمية',
+                        ),
                         Gap(28.hg),
                         BlocBuilder<ComplaintCubit, ComplaintState>(
                           builder: (context, state) {
@@ -73,7 +81,7 @@ class _ComplaintScreenState extends State<ComplaintScreen> {
                             if (state is ComplaintSuccess) {
                               return SuccessPanel();
                             }
-                            return FormCard(
+                            return ComplaintsForm(
                               agreementKey: _agreementKey,
                               scrollToAgreement: scrollToAgreement,
                             );

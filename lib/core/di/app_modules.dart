@@ -4,4 +4,7 @@ import '../manager/app_imports.dart';
 abstract class AppModule {
   @lazySingleton
   SupabaseClient get supabaseClient => Supabase.instance.client;
+
+  @lazySingleton
+  AppRouter get appRouter => AppRouter();
 }

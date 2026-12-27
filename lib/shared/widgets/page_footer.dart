@@ -1,4 +1,4 @@
-import '../../../../core/manager/app_imports.dart';
+import '../../core/manager/app_imports.dart';
 
 class PageFooter extends StatelessWidget {
   const PageFooter({super.key});

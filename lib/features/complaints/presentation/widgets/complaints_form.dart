@@ -1,7 +1,7 @@
 import '../../../../core/manager/app_imports.dart';
 
-class FormCard extends StatefulWidget {
-  const FormCard({
+class ComplaintsForm extends StatefulWidget {
+  const ComplaintsForm({
     super.key,
     required this.agreementKey,
     required this.scrollToAgreement,
@@ -10,10 +10,10 @@ class FormCard extends StatefulWidget {
   final Function scrollToAgreement;
 
   @override
-  State<FormCard> createState() => _FormCardState();
+  State<ComplaintsForm> createState() => _ComplaintsFormState();
 }
 
-class _FormCardState extends State<FormCard> with FormMixin {
+class _ComplaintsFormState extends State<ComplaintsForm> with FormMixin {
   bool agreementRequired = false;
 
   void _submitForm(ComplaintState state) {
@@ -251,6 +251,7 @@ class _FormCardState extends State<FormCard> with FormMixin {
                       ),
                       DateField(
                         label: 'متى حدث الموقف موضوع الشكوى؟',
+                        hint: 'اختر تاريخ الموقف',
                         value: state.incidentDate,
                         onTap: () => _pickDate(state.incidentDate),
                         fullWidth: context.isMobile,
