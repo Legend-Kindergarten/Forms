@@ -3,7 +3,7 @@
 Tracks what we are working on. Tick items as they are finished and add a line to the progress log.
 
 **Current phase:** 1, codebase cleanup
-**Next step:** publish step 2 (ask before pushing), then step 3
+**Next step:** 3
 
 ## Decisions
 
@@ -31,7 +31,7 @@ Tracks what we are working on. Tick items as they are finished and add a line to
 - [x] Open complaints from the base link while booking is hidden
 - [x] Remove the trailing slashes from the route paths
 - [x] Send unknown links to the default form
-- [ ] Publish to `main` (ask before pushing)
+- [x] Publish to `main` (ask before pushing)
 
 ### Step 3: Shared code
 - [ ] Move form fields, headings and the success panel from `complaints` to `shared`
@@ -70,4 +70,4 @@ Starts when the complaints side of the admin app is done.
 
 - 2026-12-27: Interview finished, plan agreed, `PLAN.md` and `CLAUDE.md` created.
 - 2026-12-27: Step 1: work committed, remote changed to `Forms`, site rebuilt for `/Forms/` and tested locally. Published to `main` as `e7337b6`.
-- 2026-12-27: Step 2: booking hidden behind `AppConstants.bookingEnabled`, routes cleaned up. All links tested in the browser with booking off and on. Not published yet.
+- 2026-12-27: Step 2: booking hidden behind `AppConstants.bookingEnabled`, routes cleaned up. All links tested in the browser with booking off and on. Published to `main` as `5be57c3`.
