@@ -43,7 +43,8 @@ flutter build web --release --base-href /Forms/
 - State: `flutter_bloc` cubits with sealed state classes.
 - Dependency injection: `get_it` with `injectable`.
 - Repos return `Either<Failure, T>` from `dartz`, with an Arabic message for the user in `Failure`.
-- Routing: `auto_route` with hash URLs, one route per form.
+- Routing: `auto_route` with hash URLs, one route per form (`#/Complaints`, `#/Booking`). Unknown links open the default form.
+- Booking switch: `AppConstants.bookingEnabled`. While false, booking has no route or header button and every link opens complaints. Setting it to true makes booking the default page.
 - Imports: files import `core/manager/app_imports.dart`. Export new files there.
 - Styling: use `AppColors`, `AppStyles` and the size extensions `.wd`, `.hg`, `.rd` and `.fs`. The mobile breakpoint is `context.isMobile` (under 600 px).
 - UI text is Arabic and right-to-left.

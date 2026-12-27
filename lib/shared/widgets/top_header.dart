@@ -16,17 +16,17 @@ class TopHeader extends StatelessWidget {
               LogoTitle(logoUrl: logoUrl),
               const Spacer(),
 
-              context.isInRoute(ComplaintRoute())
-                  ? ActionButton(
-                      title: 'التقديم الآن',
-                      onPressed: () =>
-                          context.router.replaceAll([BookingRoute()]),
-                    )
-                  : ActionButton(
-                      title: 'تقديم شكوى',
-                      onPressed: () =>
-                          context.router.replaceAll([ComplaintRoute()]),
-                    ),
+              if (!context.isInRoute(ComplaintRoute()))
+                ActionButton(
+                  title: 'تقديم شكوى',
+                  onPressed: () =>
+                      context.router.replaceAll([ComplaintRoute()]),
+                )
+              else if (AppConstants.bookingEnabled)
+                ActionButton(
+                  title: 'التقديم الآن',
+                  onPressed: () => context.router.replaceAll([BookingRoute()]),
+                ),
             ],
           ),
         ),

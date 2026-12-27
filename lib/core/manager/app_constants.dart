@@ -1,6 +1,10 @@
 class AppConstants {
   AppConstants._();
 
+  /// Shows the booking form and makes it the default page.
+  /// While false, every link opens the complaint form.
+  static const bool bookingEnabled = false;
+
   static const List<String> educationStages = [
     "Baby Class",
     "Pre",
