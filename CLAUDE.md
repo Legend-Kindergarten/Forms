@@ -38,6 +38,7 @@ Pushing to `source-code` changes the live site, so ask the owner before pushing.
 - `.github/workflows/publish.yml` runs analyze and tests, builds, pushes the build to `main`, starts the GitHub Pages build and waits until the live site has it.
 - It uses the committed generated code, including `env.g.dart`, so it needs no secrets. Commit generated files after changing them.
 - When upgrading Flutter, change the version in the workflow too.
+- `auto_route` is fixed at 11.1.0 and its generator at 10.5.0, because newer ones need a newer Flutter than 3.41.9. Upgrade them together with Flutter.
 - Browsers may keep the old version for 10 minutes.
 - By hand, only if the workflow is broken: run the release build, check out `origin/main` in a temporary git worktree, replace all its files with `build/web`, then commit and push to `main`.
 

@@ -6,7 +6,7 @@ Live site: https://legend-kindergarten.github.io/Forms/
 
 ## Run it
 
-You need Flutter 3.50.1.
+You need Flutter 3.41.9.
 
 ```
 flutter pub get

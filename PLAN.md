@@ -73,7 +73,7 @@ Done when: a parent can send two complaints in a row without reloading, in both 
 - [x] Copy the custom favicon from `main` to `web/favicon.png` in a small size (the one on `main` is 1799 x 1799 and 2.2 MB)
 - [x] Set the title and description in `web/index.html` and `web/manifest.json` (the title on `main` is misspelled "Legend Kindergarte"). The owner chose "Legend | Complaints Form", with a different title for each form.
 - [x] Add the GitHub Actions workflow: on a push to `source-code`, run analyze and tests, build with `--base-href /Forms/`, and publish the build to `main`
-  - Use the Flutter version the project is built with now, 3.50.1.
+  - Use the Flutter version the project is built with, now 3.41.9.
   - `env.g.dart` is committed, so a plain build needs no secrets. The owner agreed to build from it.
   - Check that a push made by the workflow triggers the GitHub Pages build. If it doesn't, publish through the Pages actions instead.
   - Ask before the first run, because it changes the live site.
