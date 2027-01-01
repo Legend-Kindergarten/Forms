@@ -94,7 +94,7 @@ Done when: a push to `source-code` updates the live site, and the title and favi
 
 ### Spam protection
 - [x] Explain the database's spam limit in both languages and keep the answers
-- [ ] Publish to `main` (ask before pushing)
+- [x] Publish to `main` (ask before pushing)
 
 ## Phase 2: booking form (on hold)
 
@@ -129,4 +129,4 @@ Starts when the complaints side of the admin app is done.
 - 2026-12-27: The owner tested the live form by hand and confirmed it works. Notes for steps 4 and 5 written for a new session.
 - 2026-12-27: Step 4: "send another complaint" button added, and the complaint cubit now belongs to the page. Tested with two complaints in a row in both languages, and checked on desktop and mobile with fake data. Published to `main` as `d974bdf`.
 - 2026-12-27: Step 5: route tests, page titles, small favicon, Legend home screen icons, publishing workflow and new README added. The workflow's build and publish commands were tried in a clean copy without `.env`. The first run on GitHub worked and published `f56c615` to `main` as `531ee63`.
-- 2027-01-01: Spam limit message added on the local branch `feature/spam-protection`. Tested with the real limit on "Legend Test". Not published.
+- 2027-01-01: Spam limit message added on the local branch `feature/spam-protection`. Tested with the real limit on "Legend Test", then published.
