@@ -95,4 +95,5 @@ Booking has no `data` layer yet. It comes with the `bookings` table.
 - The admin app depends on this schema, so do not change `complaints` or `profiles` without asking.
 - `complaints`: anyone can insert, but only with the default admin values. Only approved employees can read, update or delete.
 - Send only the parent's fields (`toSubmissionJson`). Do not chain `.select()` after a public insert, because parents have no read access.
+- Spam limit: a trigger on `complaints` allows 5 complaints in 10 minutes and 20 a day per internet connection. It refuses with the message `too_many_complaints`, which becomes `TooManyComplaintsFailure`. An exact repeat within an hour is ignored without an error. It is on "Legend Test" now and comes to "Legend" with the admin database.
 - There is no `bookings` table yet.

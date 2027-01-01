@@ -4,7 +4,7 @@ sealed class ComplaintState {}
 
 final class ComplaintLoading extends ComplaintState {}
 
-enum ComplaintErrorReason { missingChoices, sendFailed }
+enum ComplaintErrorReason { missingChoices, sendFailed, tooMany }
 
 final class ComplaintError extends ComplaintState {
   final ComplaintErrorReason reason;

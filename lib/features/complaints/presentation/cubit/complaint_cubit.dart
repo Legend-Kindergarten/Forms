@@ -32,7 +32,12 @@ class ComplaintCubit extends Cubit<ComplaintState> {
     if (isClosed) return;
 
     result.fold((failure) {
-      emit(ComplaintError(ComplaintErrorReason.sendFailed));
+      emit(
+        ComplaintError(switch (failure) {
+          ServerFailure() => ComplaintErrorReason.sendFailed,
+          TooManyComplaintsFailure() => ComplaintErrorReason.tooMany,
+        }),
+      );
       emit(currentState.copyWith());
     }, (_) => emit(ComplaintSuccess()));
   }

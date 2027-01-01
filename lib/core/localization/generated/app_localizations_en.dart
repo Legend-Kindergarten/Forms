@@ -71,6 +71,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sorry, we could not send your request. Please try again in a little while.';
 
   @override
+  String get tooManyComplaints =>
+      'We have received several complaints from this internet connection. Please try again later, or call us.';
+
+  @override
   String get complaintPageTitle => 'Legend | Complaints Form';
 
   @override

@@ -7,3 +7,8 @@ sealed class Failure {
 final class ServerFailure extends Failure {
   const ServerFailure();
 }
+
+/// Too many complaints came from this internet connection.
+final class TooManyComplaintsFailure extends Failure {
+  const TooManyComplaintsFailure();
+}

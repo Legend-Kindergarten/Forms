@@ -191,6 +191,35 @@ void main() {
     expect(find.text('Details'), findsOneWidget);
   });
 
+  for (final language in ['ar', 'en']) {
+    testWidgets(
+      'the spam limit is explained and keeps the answers ($language)',
+      (tester) async {
+        await openForm(tester, savedLanguage: language);
+        final l10n = lookupAppLocalizations(Locale(language));
+        await tester.enterText(textField(l10n.parentNameLabel), 'Parent');
+        await tester.enterText(textField(l10n.phoneLabel), '01012345678');
+        await tester.enterText(textField(l10n.childNameLabel), 'Child');
+        await tester.enterText(textField(l10n.detailsLabel), 'Details');
+        await choose(tester, l10n.classroomLabel, 'KG 1');
+        await choose(tester, l10n.complaintTypeLabel, l10n.typeBus);
+        await tester.tap(find.byType(Checkbox));
+        await tester.pumpAndSettle();
+        source.tooMany = true;
+        await submit(tester);
+
+        expect(find.text(l10n.tooManyComplaints), findsOneWidget);
+        expect(find.text(l10n.sendFailed), findsNothing);
+        expect(find.text('Details'), findsOneWidget);
+
+        source.tooMany = false;
+        await submit(tester);
+        expect(source.sent, hasLength(1));
+        expect(find.byType(SuccessPanel), findsOneWidget);
+      },
+    );
+  }
+
   testWidgets(
     'switching to English keeps the answers and saves Arabic values',
     (tester) async {

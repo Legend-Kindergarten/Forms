@@ -18,6 +18,8 @@ class ComplaintRepoImpl implements ComplaintRepo {
     try {
       await _remote.insertComplaint(ComplaintModel.fromEntity(complaint));
       return const Right(unit);
+    } on TooManyComplaintsException {
+      return const Left(TooManyComplaintsFailure());
     } catch (_) {
       return const Left(ServerFailure());
     }

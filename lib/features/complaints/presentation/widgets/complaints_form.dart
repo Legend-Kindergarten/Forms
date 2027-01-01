@@ -92,7 +92,11 @@ class _ComplaintsFormState extends State<ComplaintsForm> {
                   ComplaintErrorReason.missingChoices =>
                     context.l10n.chooseClassAndType,
                   ComplaintErrorReason.sendFailed => context.l10n.sendFailed,
+                  ComplaintErrorReason.tooMany =>
+                    context.l10n.tooManyComplaints,
                 }),
+                // Long enough to read the longest message.
+                duration: const Duration(seconds: 8),
                 backgroundColor: AppColors.error,
                 behavior: .floating,
                 showCloseIcon: true,

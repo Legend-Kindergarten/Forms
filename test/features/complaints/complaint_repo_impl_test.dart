@@ -47,4 +47,15 @@ void main() {
       isA<ServerFailure>(),
     );
   });
+
+  test('tells the spam limit apart from other errors', () async {
+    final source = FakeComplaintDataSource()..tooMany = true;
+
+    final result = await ComplaintRepoImpl(source).submitComplaint(complaint);
+
+    expect(
+      result.fold((failure) => failure, (_) => null),
+      isA<TooManyComplaintsFailure>(),
+    );
+  });
 }

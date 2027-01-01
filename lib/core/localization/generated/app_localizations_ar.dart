@@ -71,6 +71,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'عذرًا، لم نتمكن من إرسال طلبك. يُرجى المحاولة مرة أخرى بعد قليل.';
 
   @override
+  String get tooManyComplaints =>
+      'وصلتنا عدة شكاوى من نفس اتصال الإنترنت. يُرجى المحاولة لاحقًا أو الاتصال بنا.';
+
+  @override
   String get complaintPageTitle => 'Legend | Complaints Form';
 
   @override

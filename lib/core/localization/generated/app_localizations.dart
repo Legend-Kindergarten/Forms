@@ -212,6 +212,12 @@ abstract class AppLocalizations {
   /// **'عذرًا، لم نتمكن من إرسال طلبك. يُرجى المحاولة مرة أخرى بعد قليل.'**
   String get sendFailed;
 
+  /// No description provided for @tooManyComplaints.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلتنا عدة شكاوى من نفس اتصال الإنترنت. يُرجى المحاولة لاحقًا أو الاتصال بنا.'**
+  String get tooManyComplaints;
+
   /// No description provided for @complaintPageTitle.
   ///
   /// In ar, this message translates to:

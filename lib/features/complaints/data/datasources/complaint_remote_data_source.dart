@@ -3,7 +3,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/complaint_model.dart';
 
+/// The database refused the complaint to stop spam.
+class TooManyComplaintsException implements Exception {
+  const TooManyComplaintsException();
+}
+
 abstract interface class ComplaintRemoteDataSource {
+  /// Throws [TooManyComplaintsException] when the spam limit is reached.
   Future<void> insertComplaint(ComplaintModel complaint);
 }
 
@@ -15,6 +21,14 @@ class SupabaseComplaintDataSource implements ComplaintRemoteDataSource {
 
   // Parents have no read access, so do not chain `.select()` here.
   @override
-  Future<void> insertComplaint(ComplaintModel complaint) =>
-      _supabase.from('complaints').insert(complaint.toSubmissionJson());
+  Future<void> insertComplaint(ComplaintModel complaint) async {
+    try {
+      await _supabase.from('complaints').insert(complaint.toSubmissionJson());
+    } on PostgrestException catch (error) {
+      if (error.message == 'too_many_complaints') {
+        throw const TooManyComplaintsException();
+      }
+      rethrow;
+    }
+  }
 }

@@ -20,6 +20,7 @@
   "sending": "Sending...",
   "phoneLabel": "Contact phone number",
   "sendFailed": "Sorry, we could not send your request. Please try again in a little while.",
+  "tooManyComplaints": "We have received several complaints from this internet connection. Please try again later, or call us.",
 
   "complaintPageTitle": "Legend | Complaints Form",
   "complaintTitle": "Parent complaint or feedback form",
